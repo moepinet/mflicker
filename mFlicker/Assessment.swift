@@ -3,46 +3,38 @@ import Foundation
 /// A rough reading of one result. It compares with the person's own earlier results only.
 /// The limits are reasoned guesses, they are not taken from a study.
 struct Assessment: Equatable {
-    enum Level { case none, usual, watch, conspicuous }
+    /// The colors only say how far the value is below the usual one.
+    enum Level { case none, green, yellow, orange, red }
 
     static let resultsNeeded = 5
-    /// Difference in Hz to the person's usual good value.
-    static let slightlyLower = 2.5
-    static let clearlyLower = 4.0
+    /// Differences in Hz to the person's usual value, from which the next color starts.
+    static let yellowFrom = 2.0, orangeFrom = 3.0, redFrom = 4.0
 
     let level: Level
+    /// Hz above (+) or below (-) the usual value, nil without a comparison.
+    let difference: Double?
     let title: String
     let text: String
 
     init(of result: TestResult, earlier: [TestResult]) {
-        guard result.isReliable else {
-            level = .watch
-            title = "Not reliable"
-            text = "The answers do not fit together. Repeat the test once in a quiet moment."
-            return
-        }
         let known = earlier.filter { $0.isReliable && result.date.timeIntervalSince($0.date) < 90 * 86_400 }
-        guard known.count >= Self.resultsNeeded else {
+        guard result.isReliable, known.count >= Self.resultsNeeded else {
             level = .none
-            title = "No comparison yet"
-            text = "Test \(known.count + 1) of \(Self.resultsNeeded). The app first learns what is usual for you. Best do these tests on days when you feel well."
+            difference = nil
+            if result.isReliable {
+                title = "No comparison yet"
+                text = "Test \(known.count + 1) of \(Self.resultsNeeded). The app first learns what is usual for you. Best do these tests on days when you feel well."
+            } else {
+                title = "Not reliable"
+                text = "The answers do not fit together. Repeat the test once in a quiet moment."
+            }
             return
         }
-        let difference = result.threshold - Self.usualValue(of: known)
-        let distance = String(format: "%.1f Hz", abs(difference))
-        if difference <= -Self.clearlyLower {
-            level = .conspicuous
-            title = "Clearly lower than usual"
-            text = "\(distance) below your usual value. Repeat the test once. The app cannot tell the reason, and a number does not replace a doctor."
-        } else if difference <= -Self.slightlyLower {
-            level = .watch
-            title = "A bit lower than usual"
-            text = "\(distance) below your usual value. Being tired or a different room light can do that. Repeat the test later."
-        } else {
-            level = .usual
-            title = "Usual for you"
-            text = "Close to your usual value. If you feel unwell, trust that and not the number."
-        }
+        let usual = Self.usualValue(of: known), d = result.threshold - usual
+        level = d <= -Self.redFrom ? .red : d <= -Self.orangeFrom ? .orange : d <= -Self.yellowFrom ? .yellow : .green
+        difference = d
+        title = String(format: "%.1f Hz ", abs(d)) + (d < 0 ? "below" : "above") + " your usual value"
+        text = String(format: "Your usual value is %.1f Hz.", usual)
     }
 
     /// The value that a quarter of the tests exceed. Bad days pull it down much less than the mean.

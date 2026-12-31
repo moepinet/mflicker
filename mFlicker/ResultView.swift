@@ -10,8 +10,10 @@ struct ResultView: View {
         List {
             Section {
                 VStack(alignment: .leading, spacing: 8) {
-                    Label(assessment.title, systemImage: assessment.level.symbol)
-                        .font(.title3.bold()).foregroundStyle(assessment.level.color)
+                    Label { Text(assessment.title) } icon: {
+                        Image(systemName: assessment.level.symbol).foregroundStyle(assessment.level.color)
+                    }
+                    .font(.title3.bold())
                     Text(assessment.text)
                 }
                 .padding(.vertical, 4)
@@ -64,19 +66,13 @@ struct ResultView: View {
 extension Assessment.Level {
     var color: Color {
         switch self {
-        case .none: .secondary
-        case .usual: .green
-        case .watch: .orange
-        case .conspicuous: .red
+        case .none: .gray
+        case .green: .green
+        case .yellow: .yellow
+        case .orange: .orange
+        case .red: .red
         }
     }
 
-    var symbol: String {
-        switch self {
-        case .none: "hourglass"
-        case .usual: "checkmark.circle"
-        case .watch: "exclamationmark.circle"
-        case .conspicuous: "exclamationmark.triangle"
-        }
-    }
+    var symbol: String { self == .none ? "circle.dotted" : "circle.fill" }
 }

@@ -20,17 +20,22 @@ shows the next flicker right there. Every fourth flicker is 6 Hz slower and shou
 At the end you see the value with its uncertainty, the reaction time, and every single flicker. With invented observers the
 result scatters by 0.4 to 0.9 Hz around the true value (`check/main.swift`). Tests with real people have not been done yet.
 
-After 5 reliable tests, the app compares a new value with the person's own tests of the last 90 days:
+After 5 reliable tests, the app compares each new value with the person's usual value: the one that a quarter of the reliable
+tests of the last 90 days exceed. It shows the difference in Hz and a color, also in the list and in the chart:
 
-| Difference to the usual value (upper quartile) | Text |
+| Color | Difference to the usual value |
 |---|---|
-| less than 2.5 Hz lower | Usual for you |
-| 2.5 to 4 Hz lower | A bit lower than usual |
-| 4 Hz or more lower | Clearly lower than usual |
-| 4 or more false taps, 2 clear flickers missed, or uncertainty of 1.5 Hz or more | Not reliable |
+| green | less than 2 Hz below, or above |
+| yellow | 2 to 3 Hz below |
+| orange | 3 to 4 Hz below |
+| red | 4 Hz or more below |
+| gray | fewer than 5 reliable tests before, or this test is not reliable |
+
+A test is not reliable with 4 or more taps without flicker, 2 clear flickers missed, or an uncertainty of 1.5 Hz or more.
 
 These limits are reasoned guesses, not taken from a study. For an invented person whose value varies by 1.2 Hz from day to
-day, a normal day is called clearly lower in 1.4 % of the tests, and a drop of 5 Hz is found in 97 %.
+day, a normal day is green in 78 %, yellow in 14 %, orange in 5 %, and red in 1 % of the tests. A drop of 4 Hz is red in 82 %,
+a drop of 5 Hz in 98 %.
 
 ## Flicker on a 120 Hz display
 
@@ -60,7 +65,7 @@ Check of the light and of the result, without a phone:
 |---|---|
 | `Stimulus.swift` | brightness of the dot at any time |
 | `Estimator.swift` | picks the next frequency, computes the result |
-| `Assessment.swift` | compares with earlier tests |
+| `Assessment.swift` | compares with earlier tests, chooses the color |
 | `TestSession.swift` | order of the runs, taps, invalid runs |
 | `FlickerView.swift` | draws the dot (Metal), checks the display timing |
 | `TestScreen.swift`, `HomeView.swift`, `ResultView.swift`, `AboutView.swift` | screens, brightness, lists and charts |

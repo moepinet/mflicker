@@ -39,7 +39,7 @@ struct HomeView: View {
                 if !store.results.isEmpty {
                     Section("All tests") {
                         ForEach(store.results.reversed()) { result in
-                            NavigationLink(value: result.id) { ResultRow(result: result, level: assessment(of: result).level) }
+                            NavigationLink(value: result.id) { ResultRow(result: result, assessment: assessment(of: result)) }
                                 .swipeActions { Button("Delete", role: .destructive) { store.delete(result) } }
                         }
                     }
@@ -84,9 +84,9 @@ struct HomeView: View {
         let values = store.results.map(\.threshold)
         return Chart(store.results) { result in
             LineMark(x: .value("Date", result.date), y: .value("Hz", result.threshold))
-                .foregroundStyle(.red.opacity(0.4))
+                .foregroundStyle(.gray.opacity(0.5))
             PointMark(x: .value("Date", result.date), y: .value("Hz", result.threshold))
-                .foregroundStyle(.red)
+                .foregroundStyle(assessment(of: result).level.color)
         }
         .chartYScale(domain: ((values.min() ?? 30) - 3)...((values.max() ?? 45) + 3))
         .chartYAxisLabel("Hz")
@@ -95,13 +95,16 @@ struct HomeView: View {
 
 private struct ResultRow: View {
     let result: TestResult
-    let level: Assessment.Level
+    let assessment: Assessment
 
     var body: some View {
         HStack {
-            Image(systemName: level.symbol).foregroundStyle(level.color)
+            Image(systemName: assessment.level.symbol).foregroundStyle(assessment.level.color)
             Text(result.date, format: .dateTime.day().month().hour().minute())
             Spacer()
+            if let difference = assessment.difference {
+                Text(String(format: "%+.1f", difference)).monospacedDigit().foregroundStyle(.secondary)
+            }
             Text(String(format: "%.1f Hz", result.threshold)).monospacedDigit().font(.headline)
         }
     }

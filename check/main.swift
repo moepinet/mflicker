@@ -60,15 +60,15 @@ for truth in [28.0, 32, 36, 39, 42, 46] {
 }
 
 print("\nAssessment after 10 earlier tests, own value 40 Hz that varies by 1.2 Hz from day to day (4000 each)")
-print("  today    usual   a bit lower   clearly lower   not reliable")
+print("  today     green    yellow    orange       red   no color")
 for drop in [0.0, 2, 3, 4, 5, 7] {
-    var count: [String: Int] = [:]
+    var count: [Assessment.Level: Int] = [:]
     for _ in 0..<4000 {
         let now = Date()
         let earlier = (1...10).map { test(truth: 40 + 1.2 * normal(), width: 1.2, date: now.addingTimeInterval(-86_400 * Double($0))) }
         let today = test(truth: 40 - drop + (drop == 0 ? 1.2 * normal() : 0), width: 1.2, date: now)
-        count[Assessment(of: today, earlier: earlier).title, default: 0] += 1
+        count[Assessment(of: today, earlier: earlier).level, default: 0] += 1
     }
-    let share = ["Usual for you", "A bit lower than usual", "Clearly lower than usual", "Not reliable"].map { Double(count[$0] ?? 0) / 40 }
-    print(String(format: "  -%.0f Hz  %5.1f %%  %8.1f %%  %11.1f %%  %11.1f %%", drop, share[0], share[1], share[2], share[3]))
+    let share = [Assessment.Level.green, .yellow, .orange, .red, .none].map { Double(count[$0] ?? 0) / 40 }
+    print(String(format: "  -%.0f Hz %7.1f %% %7.1f %% %7.1f %% %7.1f %% %7.1f %%", drop, share[0], share[1], share[2], share[3], share[4]))
 }

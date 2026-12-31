@@ -14,8 +14,15 @@ struct AboutView: View {
                 Section("How to get useful values") {
                     Text("Always use the same phone, the same room light, and about 40 cm of distance. Turn off Night Shift, True Tone, and Auto-Brightness.")
                     Text("Compare only your own values from the same phone. The numbers are not comparable with those of other people or of devices in a clinic.")
-                    Text("After \(Assessment.resultsNeeded) reliable tests the app tells you if a new value is usual for you. Its limits are reasoned guesses, not taken from a study.")
+                    Text("After \(Assessment.resultsNeeded) reliable tests, the app compares each new value with your usual one: the value that a quarter of your reliable tests of the last 90 days exceed.")
                 }
+                Section {
+                    color(.green, "less than 2 Hz below your usual value")
+                    color(.yellow, "2 to 3 Hz below")
+                    color(.orange, "3 to 4 Hz below")
+                    color(.red, "4 Hz or more below")
+                    color(.none, "no comparison yet, or not reliable")
+                } header: { Text("Colors") } footer: { Text("These limits are reasoned guesses, not taken from a study.") }
                 Section("Warning") {
                     Label("Flickering light can trigger seizures in people who are sensitive to it. Do not use the app if this could apply to you, and stop if anything feels odd.", systemImage: "exclamationmark.triangle")
                     Text("mFlicker is not a medical device. It does not diagnose anything, and it does not replace a doctor.")
@@ -35,5 +42,9 @@ struct AboutView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
         }
+    }
+
+    private func color(_ level: Assessment.Level, _ meaning: String) -> some View {
+        Label { Text(meaning) } icon: { Image(systemName: level.symbol).foregroundStyle(level.color) }
     }
 }
