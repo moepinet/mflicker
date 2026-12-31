@@ -13,7 +13,11 @@ for mild forms that are easy to miss (Kircheis et al.,
 Hepatology 2002). The value also falls for other reasons, for example when a person is tired.
 
 Clinics use special devices with their own light source for this. mFlicker brings the same kind of test to a phone, so that it
-can be repeated every day. It has not been compared with a clinical device yet, so it cannot confirm or rule out HE.
+can be repeated every day.
+
+> [!IMPORTANT]
+> **This app is not validated as a medical tool.** It has not been compared with a clinical device, so it cannot confirm or
+> rule out HE.
 
 ## Privacy and safety
 
