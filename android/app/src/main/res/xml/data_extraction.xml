@@ -1,0 +1,4 @@
+<!-- The results move to a new phone by cable or directly, but they are not copied to a cloud backup. -->
+<data-extraction-rules>
+    <cloud-backup><exclude domain="root" /><exclude domain="file" /><exclude domain="sharedpref" /></cloud-backup>
+</data-extraction-rules>

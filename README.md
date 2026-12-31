@@ -1,8 +1,16 @@
 # mFlicker
 
-An iPhone app that measures the critical flicker frequency: the frequency in Hz above which a flickering light looks
-steady. It needs no extra hardware, only an iPhone with a 120 Hz display (ProMotion). It is made for comparing one person's own
+An app for iPhone and Android that measures the critical flicker frequency: the frequency in Hz above which a flickering
+light looks steady. It needs no extra hardware, only a phone with a 120 Hz display. It is made for comparing one person's own
 values over many days.
+
+| | Needs | How to get it |
+|---|---|---|
+| iPhone | 120 Hz display (ProMotion) | build it with Xcode, see below; not in the App Store yet |
+| Android | Android 15 or later, 120 Hz display | [test version as an APK file](https://github.com/moepinet/mflicker/releases); not in Google Play yet |
+
+**The Android version is new.** It has run in the emulator only, not on a real phone yet. If you try it, please write to
+mflicker@moepi.net which phone you have and whether the test starts.
 
 ## Why a flicker test
 
@@ -69,7 +77,7 @@ time of the phone, `yyyy-MM-dd HH:mm:ss`). The file is also in the Files app und
 "Send results to the developer" is optional. It first shows what is sent and why, then opens a mail to mflicker@moepi.net
 with the file and a random app ID. Only the user can send this mail.
 
-## Build
+## Build for iPhone
 
 Open `mFlicker.xcodeproj` in Xcode, choose your team, and run it on an iPhone. The simulator shows the app, but its timing
 says nothing about a real display. The launch arguments `-robot 39 -autostart YES` let an invented observer do the test.
@@ -94,3 +102,21 @@ Check of the light and of the result, without a phone:
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Build for Android
+
+The app is in the folder `android/`. It has the same test, the same calculation, and the same file format as the iPhone app.
+It does not have the permission to use the internet. With JDK 21 and the Android SDK (platform 37.2):
+
+    cd android && ./gradlew assembleDebug
+
+The launch options `--ef robot 39 --ez autostart true` of `adb shell am start -n net.moepi.mflicker/.MainActivity` let an
+invented observer do the test. `check/Check.kt` checks the light, the result, and the whole order of a test without a phone.
+
+| File | What it does |
+|---|---|
+| `Stimulus.kt`, `Estimator.kt`, `Assessment.kt`, `TestSession.kt` | the same as the Swift files above |
+| `TestResult.kt` | one test, and the format of `results.csv` |
+| `FlickerView.kt` | draws the dot (OpenGL), checks when each picture really appeared |
+| `MainActivity.kt`, `Pages.kt` | screens, brightness, lists and charts |
+| `ResultStore.kt` | the file on the phone, the share button, the optional mail to the developer |
