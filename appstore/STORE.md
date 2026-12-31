@@ -8,7 +8,7 @@
 - Price: free, no in-app purchases
 - Copyright: 2026 Stephan Günther
 - Support URL: https://github.com/moepinet/mflicker/issues
-- Marketing URL: https://github.com/moepinet/mflicker
+- Marketing URL: leave empty
 - Privacy Policy URL: https://github.com/moepinet/mflicker/blob/main/PRIVACY.md
 - App Privacy: because of the optional mail, declare "Email Address" and "Health" as linked to the user, purpose "Other Purposes", not used for tracking. Without the mail function it would be "Data Not Collected".
 - Encryption: none (`ITSAppUsesNonExemptEncryption` = false)
