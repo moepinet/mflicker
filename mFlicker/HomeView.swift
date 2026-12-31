@@ -1,0 +1,105 @@
+import SwiftUI
+import Charts
+
+struct HomeView: View {
+    @EnvironmentObject private var store: ResultStore
+    @State private var isTesting = false
+    @State private var showsAbout = false
+    @State private var message: String?
+    @State private var path: [Date] = []
+
+    /// "-robot 39" as a launch argument lets an invented observer with a threshold of 39 Hz do the test.
+    private let robot = UserDefaults.standard.string(forKey: "robot").flatMap(Double.init)
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            List {
+                Section {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Look at the red dot. It is steady at first. **Tap anywhere as soon as you see it flicker.** If you see no flicker, do nothing.")
+                        Text("\(Estimator.runsPerTest) flickers, a bit more than a minute. Always use the same screen, the same room light, and about 40 cm of distance. Turn off Night Shift, True Tone, and Auto-Brightness.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                        Text("Flickering light can trigger seizures in people who are sensitive to it. Stop if anything feels odd.")
+                            .font(.footnote).foregroundStyle(.secondary)
+                    }
+                    .padding(.vertical, 4)
+                    Button { message = nil; isTesting = true } label: {
+                        Text("Start").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.borderedProminent).tint(.red)
+                    .listRowSeparator(.hidden)
+                }
+                if let message {
+                    Section { Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
+                }
+                if store.results.count >= 2 {
+                    Section("Course") { chart.frame(height: 170).padding(.vertical, 6) }
+                }
+                if !store.results.isEmpty {
+                    Section("All tests") {
+                        ForEach(store.results.reversed()) { result in
+                            NavigationLink(value: result.id) { ResultRow(result: result, level: assessment(of: result).level) }
+                                .swipeActions { Button("Delete", role: .destructive) { store.delete(result) } }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("mFlicker")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showsAbout = true } label: { Image(systemName: "info.circle") }.accessibilityLabel("About and privacy")
+                }
+                if !store.results.isEmpty {
+                    ToolbarItem(placement: .topBarTrailing) { ShareLink(item: store.file) }
+                }
+            }
+            .sheet(isPresented: $showsAbout) { AboutView() }
+            .navigationDestination(for: Date.self) { id in
+                if let result = store.results.first(where: { $0.id == id }) {
+                    ResultView(result: result, assessment: assessment(of: result))
+                }
+            }
+        }
+        .fullScreenCover(isPresented: $isTesting) {
+            TestScreen(usual: store.results.last?.threshold, robot: robot) { outcome in
+                isTesting = false
+                switch outcome {
+                case .finished(let result): store.add(result); path = [result.id]
+                case .failed(let text): message = text
+                case nil: break
+                }
+            }
+        }
+        .onAppear { if UserDefaults.standard.bool(forKey: "autostart") { isTesting = true } }
+    }
+
+    private func assessment(of result: TestResult) -> Assessment {
+        Assessment(of: result, earlier: store.earlier(than: result))
+    }
+
+    private var chart: some View {
+        let values = store.results.map(\.threshold)
+        return Chart(store.results) { result in
+            LineMark(x: .value("Date", result.date), y: .value("Hz", result.threshold))
+                .foregroundStyle(.red.opacity(0.4))
+            PointMark(x: .value("Date", result.date), y: .value("Hz", result.threshold))
+                .foregroundStyle(.red)
+        }
+        .chartYScale(domain: ((values.min() ?? 30) - 3)...((values.max() ?? 45) + 3))
+        .chartYAxisLabel("Hz")
+    }
+}
+
+private struct ResultRow: View {
+    let result: TestResult
+    let level: Assessment.Level
+
+    var body: some View {
+        HStack {
+            Image(systemName: level.symbol).foregroundStyle(level.color)
+            Text(result.date, format: .dateTime.day().month().hour().minute())
+            Spacer()
+            Text(String(format: "%.1f Hz", result.threshold)).monospacedDigit().font(.headline)
+        }
+    }
+}
