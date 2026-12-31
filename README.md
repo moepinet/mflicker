@@ -4,6 +4,19 @@ An iPhone app that measures the critical flicker frequency: the frequency in Hz 
 steady. It needs no extra hardware, only an iPhone with a 120 Hz display (ProMotion). It is made for comparing one person's own
 values over many days.
 
+## Why a flicker test
+
+The flicker test is used to diagnose hepatic encephalopathy (HE), a disorder of the brain caused by liver disease. With HE,
+flickering light looks steady at a lower frequency than usual. Doctors use the test together with other findings, above all
+for mild forms that are easy to miss (Kircheis et al.,
+[Critical flicker frequency for quantification of low-grade hepatic encephalopathy](https://pubmed.ncbi.nlm.nih.gov/11826409/),
+Hepatology 2002). The value also falls for other reasons, for example when a person is tired.
+
+Clinics use special devices with their own light source for this. mFlicker brings the same kind of test to a phone, so that it
+can be repeated every day. It has not been compared with a clinical device yet, so it cannot confirm or rule out HE.
+
+## Privacy and safety
+
 **mFlicker collects no data on its own.** No account, no advertising, no analytics, no tracking, and no internet
 connection. The results stay on the phone, unless you send them yourself, see [PRIVACY.md](PRIVACY.md).
 
