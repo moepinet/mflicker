@@ -5,6 +5,8 @@ import Charts
 struct ResultView: View {
     let result: TestResult
     let assessment: Assessment
+    /// All results, for the share button.
+    let file: URL
 
     var body: some View {
         List {
@@ -40,6 +42,7 @@ struct ResultView: View {
         }
         .navigationTitle(result.date.formatted(date: .abbreviated, time: .shortened))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { ShareLink(item: file) } }
     }
 
     private var chart: some View {

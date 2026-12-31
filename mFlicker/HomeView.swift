@@ -43,7 +43,10 @@ struct HomeView: View {
                                 .swipeActions { Button("Delete", role: .destructive) { store.delete(result) } }
                         }
                     }
-                    Section { Button("Send results to the developer …") { showsSending = true } } footer: { Text("Optional, as a mail that you send yourself.") }
+                    Section {
+                        ShareLink("Share all results …", item: store.file)
+                        Button("Send results to the developer …", systemImage: "envelope") { showsSending = true }
+                    } footer: { Text("AirDrop and other ways to share. The mail to the developer is optional, and you send it yourself.") }
                 }
             }
             .navigationTitle("mFlicker")
@@ -59,7 +62,7 @@ struct HomeView: View {
             .sheet(isPresented: $showsSending) { SendResultsView(file: store.file, count: store.results.count) }
             .navigationDestination(for: Date.self) { id in
                 if let result = store.results.first(where: { $0.id == id }) {
-                    ResultView(result: result, assessment: assessment(of: result))
+                    ResultView(result: result, assessment: assessment(of: result), file: store.file)
                 }
             }
         }
