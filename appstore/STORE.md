@@ -10,7 +10,7 @@
 - Support URL: https://github.com/moepinet/mflicker/issues
 - Marketing URL: https://github.com/moepinet/mflicker
 - Privacy Policy URL: https://github.com/moepinet/mflicker/blob/main/PRIVACY.md
-- App Privacy: "Data Not Collected"
+- App Privacy: because of the optional mail, declare "Email Address" and "Health" as linked to the user, purpose "Other Purposes", not used for tracking. Without the mail function it would be "Data Not Collected".
 - Encryption: none (`ITSAppUsesNonExemptEncryption` = false)
 - Regulated medical device: no
 
@@ -34,8 +34,8 @@
     • Comparison with your own earlier tests
     • Export of all results as a CSV file
 
-    NO DATA COLLECTED
-    No account, no ads, no analytics, no tracking, no internet connection. Your results stay on your iPhone.
+    PRIVATE
+    No account, no ads, no analytics, no tracking, no internet connection. Your results stay on your iPhone. If you like, you can send them to the developer as a mail; this is optional, and you see before what is in it.
 
     PLEASE NOTE
     • Needs an iPhone with a 120 Hz display (ProMotion).
@@ -46,4 +46,4 @@
 
 ## Notes for the review
 
-    The test needs an iPhone with a 120 Hz display and Low Power Mode switched off; on other devices it stops with a message. The app has no account and makes no network connections. It is a tool for self-observation and makes no medical claims.
+    The test needs an iPhone with a 120 Hz display and Low Power Mode switched off; on other devices it stops with a message. The app has no account and makes no network connections. "Send results to the developer" only opens the system mail sheet. It is a tool for self-observation and makes no medical claims.

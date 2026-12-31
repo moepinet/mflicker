@@ -21,13 +21,13 @@ struct AboutView: View {
                     Text("mFlicker is not a medical device. It does not diagnose anything, and it does not replace a doctor.")
                 }
                 Section("Privacy") {
-                    Label("mFlicker collects no data. None at all.", systemImage: "lock.fill").font(.headline)
-                    Text("There is no account, no advertising, no analytics, and no tracking. The app never connects to the internet.")
-                    Text("Your results are stored only on this phone, in the file results.csv. You find it in the Files app under On My iPhone › mFlicker. It is also part of your own iPhone backup, if you make one. It goes to someone else only if you send it yourself with the share button.")
+                    Label("mFlicker collects no data on its own.", systemImage: "lock.fill").font(.headline)
+                    Text("There is no account, no advertising, no analytics, and no tracking. The app never connects to the internet and sends nothing by itself.")
+                    Text("Your results are stored only on this phone, in the file results.csv. You find it in the Files app under On My iPhone › mFlicker. It is also part of your own iPhone backup, if you make one. It goes to someone else only if you send it yourself: with the share button to whoever you choose, or as a mail to the developer. The mail is optional, and the app shows before what is in it.")
                     Text("Swipe a test to the left to delete it. If you delete the app, all results are deleted as well.")
                 }
                 Section {
-                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
+                    LabeledContent("Version", value: Mail.version)
                     LabeledContent("Developer", value: "Stephan Günther")
                 }
             }

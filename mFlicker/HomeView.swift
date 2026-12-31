@@ -5,6 +5,7 @@ struct HomeView: View {
     @EnvironmentObject private var store: ResultStore
     @State private var isTesting = false
     @State private var showsAbout = false
+    @State private var showsSending = false
     @State private var message: String?
     @State private var path: [Date] = []
 
@@ -42,6 +43,7 @@ struct HomeView: View {
                                 .swipeActions { Button("Delete", role: .destructive) { store.delete(result) } }
                         }
                     }
+                    Section { Button("Send results to the developer …") { showsSending = true } } footer: { Text("Optional, as a mail that you send yourself.") }
                 }
             }
             .navigationTitle("mFlicker")
@@ -54,6 +56,7 @@ struct HomeView: View {
                 }
             }
             .sheet(isPresented: $showsAbout) { AboutView() }
+            .sheet(isPresented: $showsSending) { SendResultsView(file: store.file, count: store.results.count) }
             .navigationDestination(for: Date.self) { id in
                 if let result = store.results.first(where: { $0.id == id }) {
                     ResultView(result: result, assessment: assessment(of: result))

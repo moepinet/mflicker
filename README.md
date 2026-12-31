@@ -4,8 +4,8 @@ An iPhone app that measures the critical flicker frequency: the frequency in Hz 
 steady. It needs no extra hardware, only an iPhone with a 120 Hz display (ProMotion). It is made for comparing one person's own
 values over many days.
 
-**mFlicker collects no data. None at all.** No account, no advertising, no analytics, no tracking, and no internet
-connection. The results stay on the phone, see [PRIVACY.md](PRIVACY.md).
+**mFlicker collects no data on its own.** No account, no advertising, no analytics, no tracking, and no internet
+connection. The results stay on the phone, unless you send them yourself, see [PRIVACY.md](PRIVACY.md).
 
 **Warning:** flickering light can trigger seizures in people who are sensitive to it. mFlicker is not a medical device.
 It does not diagnose anything, and it does not replace a doctor. Limits from clinics (for example 39 Hz) do not apply to
@@ -44,6 +44,9 @@ test stops with a message.
 The share button sends `results.csv` with all tests, for example by AirDrop. Every line starts with date and time (local
 time of the phone, `yyyy-MM-dd HH:mm:ss`). The file is also in the Files app under On My iPhone › mFlicker.
 
+"Send results to the developer" is optional. It first shows what is sent and why, then opens a mail to mflicker@moepi.net
+with the file and a random app ID. Only the user can send this mail.
+
 ## Build
 
 Open `mFlicker.xcodeproj` in Xcode, choose your team, and run it on an iPhone. The simulator shows the app, but its timing
@@ -62,7 +65,8 @@ Check of the light and of the result, without a phone:
 | `FlickerView.swift` | draws the dot (Metal), checks the display timing |
 | `TestScreen.swift`, `HomeView.swift`, `ResultView.swift`, `AboutView.swift` | screens, brightness, lists and charts |
 | `ResultStore.swift` | `Documents/results.csv` on the phone |
-| `PrivacyInfo.xcprivacy` | Apple's privacy manifest: no tracking, no collected data |
+| `SendResults.swift` | the optional mail to the developer, the random app ID |
+| `PrivacyInfo.xcprivacy` | Apple's privacy manifest: no tracking |
 | `appstore/` | texts and checklist for the App Store |
 
 ## License
