@@ -36,13 +36,18 @@ struct HomeView: View {
                 if let message {
                     Section { Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
                 }
+                if !store.results.isEmpty, store.daysKnown < Assessment.daysNeeded {
+                    Section {
+                        Label("Not enough days with tests yet: \(store.daysKnown) of \(Assessment.daysNeeded). After that, the app compares your tests and shows colors.", systemImage: "calendar")
+                    }
+                }
                 if store.results.count >= 2 {
                     Section("Course") { chart.frame(height: 170).padding(.vertical, 6) }
                 }
                 if !store.results.isEmpty {
                     Section("All tests") {
                         ForEach(store.results.reversed()) { result in
-                            NavigationLink(value: result.id) { ResultRow(result: result, assessment: assessment(of: result)) }
+                            NavigationLink(value: result.id) { ResultRow(result: result, assessment: store.assessment(of: result)) }
                                 .swipeActions { Button("Delete", role: .destructive) { store.delete(result) } }
                         }
                     }
@@ -66,7 +71,7 @@ struct HomeView: View {
             .sheet(isPresented: $showsSending) { SendResultsView(file: store.file, count: store.results.count) }
             .navigationDestination(for: Date.self) { id in
                 if let result = store.results.first(where: { $0.id == id }) {
-                    ResultView(result: result, assessment: assessment(of: result), file: store.file)
+                    ResultView(result: result, assessment: store.assessment(of: result), file: store.file)
                 }
             }
         }
@@ -83,17 +88,13 @@ struct HomeView: View {
         .onAppear { if UserDefaults.standard.bool(forKey: "autostart") { isTesting = true } else if !guideWasRead { showsGuide = true } }
     }
 
-    private func assessment(of result: TestResult) -> Assessment {
-        Assessment(of: result, earlier: store.earlier(than: result))
-    }
-
     private var chart: some View {
         let values = store.results.map(\.threshold)
         return Chart(store.results) { result in
             LineMark(x: .value("Date", result.date), y: .value("Hz", result.threshold))
                 .foregroundStyle(.gray.opacity(0.5))
             PointMark(x: .value("Date", result.date), y: .value("Hz", result.threshold))
-                .foregroundStyle(assessment(of: result).level.color)
+                .foregroundStyle(store.assessment(of: result).level.color)
         }
         .chartYScale(domain: ((values.min() ?? 30) - 3)...((values.max() ?? 45) + 3))
         .chartYAxisLabel("Hz")

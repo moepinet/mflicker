@@ -3,7 +3,10 @@ import Foundation
 /// Keeps the results in Documents/results.csv, one readable line per test.
 @MainActor
 final class ResultStore: ObservableObject {
-    @Published private(set) var results: [TestResult] = []
+    @Published private(set) var results: [TestResult] = [] { didSet { compare() } }
+    /// From here on the app learns the usual value anew, nil if the user never asked for that.
+    @Published private(set) var restart = UserDefaults.standard.object(forKey: "comparisonRestart") as? Date { didSet { compare() } }
+    private var assessments: [TestResult.ID: Assessment] = [:]
 
     private static let header = "date,threshold_hz,uncertainty_hz,reaction_ms,false_taps,missed_easy,repeated,runs"
     let file: URL
@@ -29,8 +32,20 @@ final class ResultStore: ObservableObject {
         save()
     }
 
-    /// Results from before this one, for the comparison.
-    func earlier(than result: TestResult) -> [TestResult] { results.filter { $0.date < result.date } }
+    /// Compares this result with the person's usual value on that day.
+    func assessment(of result: TestResult) -> Assessment { assessments[result.id] ?? Assessment(of: result, knownDays: 0, usual: nil) }
+
+    /// Only tests from now on count for the comparison. All results stay.
+    func restartComparison() {
+        let now = Date()
+        UserDefaults.standard.set(now, forKey: "comparisonRestart")
+        restart = now
+    }
+
+    /// Days with a reliable test so far, for the hint that there are not enough yet.
+    var daysKnown: Int { Assessment.daysKnown(results, restart: restart) }
+
+    private func compare() { assessments = Assessment.all(results, restart: restart) }
 
     private func load() {
         guard let text = try? String(contentsOf: file, encoding: .utf8) else { return }

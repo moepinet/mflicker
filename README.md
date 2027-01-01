@@ -52,8 +52,12 @@ device used a similar rhythm: at least five tests a week for two weeks, then at 
 At the end you see the value with its uncertainty, the reaction time, and every single flicker. With invented observers the
 result scatters by 0.4 to 0.9 Hz around the true value (`check/main.swift`). Tests with real people have not been done yet.
 
-After 5 reliable tests, the app compares each new value with the person's usual value: the one that a quarter of the reliable
-tests of the last 90 days exceed. It shows the difference in Hz and a color, also in the list and in the chart:
+The app compares each new value with the person's usual value. Each day with a reliable test counts once, with its middle
+value. The usual value is the one that a quarter of these days exceed. Only the 90 days before the day of the test count, so
+tests of the same day change nothing. Days that are 3 Hz or more below the usual value do not count: otherwise a long bad
+phase would lower the usual value and hide itself. The comparison starts after 5 days with reliable tests; until then, the
+app says how many days are missing. After a change of phone, the app can learn the usual value anew ("About"); the results
+stay. The app shows the difference in Hz and a color, also in the list and in the chart:
 
 | Color | Difference to the usual value |
 |---|---|
@@ -61,13 +65,14 @@ tests of the last 90 days exceed. It shows the difference in Hz and a color, als
 | yellow | 2 to 3 Hz below |
 | orange | 3 to 4 Hz below |
 | red | 4 Hz or more below |
-| gray | fewer than 5 reliable tests before, or this test is not reliable |
+| gray | fewer than 5 days with reliable tests before, or this test is not reliable |
 
 A test is not reliable with 4 or more taps without flicker, 2 clear flickers missed, or an uncertainty of 1.5 Hz or more.
 
 These limits are reasoned guesses, not taken from a study. For an invented person whose value varies by 1.2 Hz from day to
-day, a normal day is green in 78 %, yellow in 14 %, orange in 5 %, and red in 1 % of the tests. A drop of 4 Hz is red in 82 %,
-a drop of 5 Hz in 98 %.
+day, a normal day is green in 75 to 77 %, yellow in 14 to 15 %, orange in 6 %, and red in 2 % of the tests. A drop of 4 Hz is
+red in 83 %, a drop of 5 Hz in 98 %. If the value stays 4 Hz lower for 30 days, 89 % of the tests at the end are still orange or
+red (`check/main.swift`).
 
 ## Flicker on a 120 Hz display
 

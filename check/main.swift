@@ -59,7 +59,7 @@ for truth in [28.0, 32, 36, 39, 42, 46] {
     }
 }
 
-print("\nAssessment after 10 earlier tests, own value 40 Hz that varies by 1.2 Hz from day to day (4000 each)")
+print("\nAssessment after 10 earlier days, own value 40 Hz that varies by 1.2 Hz from day to day (4000 each)")
 print("  today     green    yellow    orange       red   no color")
 for drop in [0.0, 2, 3, 4, 5, 7] {
     var count: [Assessment.Level: Int] = [:]
@@ -67,8 +67,36 @@ for drop in [0.0, 2, 3, 4, 5, 7] {
         let now = Date()
         let earlier = (1...10).map { test(truth: 40 + 1.2 * normal(), width: 1.2, date: now.addingTimeInterval(-86_400 * Double($0))) }
         let today = test(truth: 40 - drop + (drop == 0 ? 1.2 * normal() : 0), width: 1.2, date: now)
-        count[Assessment(of: today, earlier: earlier).level, default: 0] += 1
+        count[Assessment.all(earlier + [today])[today.id]!.level, default: 0] += 1
     }
     let share = [Assessment.Level.green, .yellow, .orange, .red, .none].map { Double(count[$0] ?? 0) / 40 }
     print(String(format: "  -%.0f Hz %7.1f %% %7.1f %% %7.1f %% %7.1f %% %7.1f %%", drop, share[0], share[1], share[2], share[3], share[4]))
 }
+
+// A fixed example. android/check/Check.kt has the same one, and both apps must give these numbers.
+let first = Calendar.current.date(from: DateComponents(year: 2027, month: 3, day: 1))!
+func at(_ day: Int, _ hour: Int, _ hz: Double, falseTaps: Int = 0) -> TestResult {
+    let date = Calendar.current.date(byAdding: DateComponents(day: day - 1, hour: hour), to: first)!
+    return TestResult(date: date, threshold: hz, uncertainty: 0.6, reaction: 500, falseTaps: falseTaps, missedEasy: 0, repeated: 0, runs: [])
+}
+let example = [at(1, 8, 41), at(1, 12, 43), at(1, 18, 42.5), at(2, 8, 42), at(2, 18, 41), at(3, 8, 43), at(3, 9, 30, falseTaps: 5), at(4, 8, 40.5), at(5, 8, 42),
+               at(6, 8, 38), at(6, 18, 39), at(7, 8, 41), at(8, 8, 42), at(8, 18, 42), at(95, 8, 42)]
+func line(_ restart: Date?) -> String {
+    let all = Assessment.all(example, restart: restart)
+    return example.map { all[$0.id]!.difference.map { String(format: "%.3f", $0) } ?? "-" }.joined(separator: " ")
+}
+let plain = line(nil), restarted = line(at(8, 12, 0).date)
+precondition(plain == "- - - - - - - - - -4.500 -3.500 -1.500 -0.375 -0.375 -", plain)
+precondition(restarted == "- - - - - - - - - -4.500 -3.500 -1.500 -0.375 - -", restarted)
+precondition(Assessment.daysKnown(Array(example.prefix(9)), now: at(5, 20, 0).date) == 5 && Assessment.daysKnown(example, restart: at(8, 12, 0).date, now: at(9, 8, 0).date) == 2)
+print("\nFixed example: as expected")
+
+print("\nA bad phase: 20 days at 40 Hz, then 30 days at 36 Hz with one test each (1000 each)")
+var lasts = 0.0, seen = 0.0
+for _ in 0..<1000 {
+    let days = (0..<50).map { test(truth: ($0 < 20 ? 40 : 36) + 1.2 * normal(), width: 1.2, date: Calendar.current.date(byAdding: .day, value: $0, to: first)!) }
+    let all = Assessment.all(days), d = days.suffix(5).compactMap { r in all[r.id]!.difference.map { r.threshold - $0 } }
+    lasts += d.reduce(0, +) / Double(max(d.count, 1)) / 1000
+    seen += Double(days.suffix(5).filter { all[$0.id]!.level == .orange || all[$0.id]!.level == .red }.count) / 5000
+}
+print(String(format: "  usual value at the end %.1f Hz, orange or red on %.0f %% of the last 5 days", lasts, 100 * seen))

@@ -25,7 +25,7 @@ struct GuideView: View {
                     Label("There are \(Estimator.runsPerTest) flickers. It takes a bit more than a minute.", systemImage: "timer")
                 }
                 Section {
-                    Label("**First week:** once a day, on days when you feel as usual. After \(Assessment.resultsNeeded) reliable tests, the app knows your usual value.", systemImage: "1.circle")
+                    Label("**First week:** once a day, on days when you feel as usual. After \(Assessment.daysNeeded) days with reliable tests, the app knows your usual value.", systemImage: "1.circle")
                     Label("**After that:** once a day, or at least once a week, best at about the same time of day.", systemImage: "2.circle")
                     Label("More than one test a day is fine. Take a break in between, because tired eyes change the value.", systemImage: "pause.circle")
                     Label("If a test was not reliable, repeat it once in a quiet moment.", systemImage: "arrow.counterclockwise")

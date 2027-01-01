@@ -74,7 +74,7 @@ class MainActivity : ComponentActivity() {
                                 null -> Page.Home
                             }
                         }
-                        Page.About -> AboutPage(mail) { page = Page.Home }
+                        Page.About -> AboutPage(store, mail) { page = Page.Home }
                         Page.Guide -> GuidePage(!guideWasRead) {
                             settings.edit().putBoolean("guideWasRead", true).apply()
                             guideWasRead = true

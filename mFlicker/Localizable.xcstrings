@@ -51,12 +51,12 @@
         }
       }
     },
-    "**First week:** once a day, on days when you feel as usual. After %lld reliable tests, the app knows your usual value." : {
+    "**First week:** once a day, on days when you feel as usual. After %lld days with reliable tests, the app knows your usual value." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "**In der ersten Woche:** einmal am Tag, an Tagen, an denen du dich wie gewohnt fühlst. Nach %lld verlässlichen Tests kennt die App deinen üblichen Wert."
+            "value" : "**In der ersten Woche:** einmal am Tag, an Tagen, an denen du dich wie gewohnt fühlst. Nach %lld Tagen mit verlässlichen Tests kennt die App deinen üblichen Wert."
           }
         }
       }
@@ -137,16 +137,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Über mFlicker"
-          }
-        }
-      }
-    },
-    "After %lld reliable tests, the app compares each new value with your usual one: the value that a quarter of your reliable tests of the last 90 days exceed." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nach %lld verlässlichen Tests vergleicht die App jeden neuen Wert mit deinem üblichen. Das ist der Wert, den ein Viertel deiner verlässlichen Tests der letzten 90 Tage übertrifft."
           }
         }
       }
@@ -287,6 +277,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Datum"
+          }
+        }
+      }
+    },
+    "Day %lld of %lld. The app first learns what is usual for you. Best do these tests on days when you feel well." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag %lld von %lld. Die App lernt zuerst, was bei dir üblich ist. Mach diese Tests am besten an Tagen, an denen es dir gut geht."
           }
         }
       }
@@ -461,6 +461,36 @@
         }
       }
     },
+    "Learn anew" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu lernen"
+          }
+        }
+      }
+    },
+    "Learn my usual value anew …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üblichen Wert neu lernen …"
+          }
+        }
+      }
+    },
+    "Learn your usual value anew?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Üblichen Wert neu lernen?"
+          }
+        }
+      }
+    },
     "Look at the red dot. It is steady at first." : {
       "localizations" : {
         "de" : {
@@ -487,16 +517,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mehrere Tests am Tag sind in Ordnung. Mach dazwischen eine Pause, denn müde Augen verändern den Wert."
-          }
-        }
-      }
-    },
-    "No comparison yet" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch kein Vergleich"
           }
         }
       }
@@ -531,6 +551,26 @@
         }
       }
     },
+    "Not enough days with tests yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht genug Tage mit Messungen"
+          }
+        }
+      }
+    },
+    "Not enough days with tests yet: %lld of %lld. After that, the app compares your tests and shows colors." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht genug Tage mit Messungen: %lld von %lld. Danach vergleicht die App deine Tests und zeigt Farben."
+          }
+        }
+      }
+    },
     "Not reliable" : {
       "localizations" : {
         "de" : {
@@ -557,6 +597,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein einzelner niedriger Wert sagt wenig. Schon Müdigkeit senkt ihn. Wiederhole den Test später."
+          }
+        }
+      }
+    },
+    "Only tests since %@ count for the comparison." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für den Vergleich zählen nur Tests ab %@."
           }
         }
       }
@@ -701,22 +751,22 @@
         }
       }
     },
-    "Test %lld of %lld. The app first learns what is usual for you. Best do these tests on days when you feel well." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Test %lld von %lld. Die App lernt zuerst, was bei dir üblich ist. Mach diese Tests am besten an Tagen, an denen es dir gut geht."
-          }
-        }
-      }
-    },
     "The answers do not fit together. Repeat the test once in a quiet moment." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Antworten passen nicht zusammen. Wiederhole den Test einmal in einem ruhigen Moment."
+          }
+        }
+      }
+    },
+    "The app takes the middle value of each day. After %lld days with reliable tests, it compares each new value with your usual one: the value that a quarter of these days exceed. Only the last %lld days count. Days that are 3 Hz or more below your usual value do not count, so that bad days cannot lower it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App nimmt von jedem Tag den mittleren Wert. Nach %lld Tagen mit verlässlichen Tests vergleicht sie jeden neuen Wert mit deinem üblichen. Das ist der Wert, den ein Viertel dieser Tage übertrifft. Es zählen nur die letzten %lld Tage. Liegt ein Tag 3 Hz oder mehr unter deinem üblichen Wert, zählt er nicht mit. So können schlechte Tage den üblichen Wert nicht senken."
           }
         }
       }
@@ -847,6 +897,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieser Bildschirm läuft mit %lld Hz statt mit 120 Hz. Schalte den Stromsparmodus aus und unter Bedienungshilfen > Bewegung auch „Bildrate begrenzen“."
+          }
+        }
+      }
+    },
+    "This makes sense after a change of phone, for example. Only tests from now on count for the comparison. Your earlier results stay as they are. This cannot be undone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist zum Beispiel nach einem Handywechsel sinnvoll. Für den Vergleich zählen dann nur noch Tests ab jetzt. Deine bisherigen Ergebnisse bleiben, wie sie sind. Das lässt sich nicht rückgängig machen."
           }
         }
       }

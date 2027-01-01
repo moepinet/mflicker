@@ -93,6 +93,7 @@ fun HomePage(store: ResultStore, failed: TestSession.Outcome.Failed?, onStart: (
         }
         Block { Text(text, color = Assessment.Level.ORANGE.color) }
     }
+    if (store.results.isNotEmpty() && store.daysKnown < Assessment.DAYS_NEEDED) Block { Text(stringResource(R.string.days_missing, store.daysKnown, Assessment.DAYS_NEEDED)) }
     if (store.results.size >= 2) Block(stringResource(R.string.course)) { Course(store) }
     if (store.results.isNotEmpty()) {
         Block(stringResource(R.string.all_tests)) {
@@ -132,7 +133,7 @@ fun GuidePage(isFirstStart: Boolean, onDone: () -> Unit) = Page(stringResource(i
         Text(stringResource(R.string.guide_length, Estimator.RUNS_PER_TEST))
     }
     Block(stringResource(R.string.guide_often)) {
-        Text(bold(stringResource(R.string.guide_first_week, Assessment.RESULTS_NEEDED)))
+        Text(bold(stringResource(R.string.guide_first_week, Assessment.DAYS_NEEDED)))
         Text(bold(stringResource(R.string.guide_later)))
         Text(stringResource(R.string.guide_more))
         Text(stringResource(R.string.guide_repeat))
@@ -157,7 +158,7 @@ fun ResultPage(result: TestResult, assessment: Assessment, onShare: () -> Unit, 
     val difference = assessment.difference
     val (title, text) = when {
         !result.isReliable -> stringResource(R.string.unreliable_title) to stringResource(R.string.unreliable_text)
-        difference == null -> stringResource(R.string.none_title) to stringResource(R.string.none_text, assessment.known + 1, Assessment.RESULTS_NEEDED)
+        difference == null -> stringResource(R.string.none_title) to stringResource(R.string.none_text, assessment.knownDays + 1, Assessment.DAYS_NEEDED)
         else -> stringResource(if (difference < 0) R.string.below else R.string.above, number("%.1f", abs(difference))) to
             stringResource(R.string.usual, number("%.1f", result.threshold - difference))
     }
@@ -190,7 +191,7 @@ fun ResultPage(result: TestResult, assessment: Assessment, onShare: () -> Unit, 
 
 /** What the test measures, how to do it, and what happens to the results (nothing leaves the phone). */
 @Composable
-fun AboutPage(mail: Mail, onBack: () -> Unit) = Page(stringResource(R.string.about_title), { TextButton(onBack) { Text(stringResource(R.string.done)) } }) {
+fun AboutPage(store: ResultStore, mail: Mail, onBack: () -> Unit) = Page(stringResource(R.string.about_title), { TextButton(onBack) { Text(stringResource(R.string.done)) } }) {
     Block(stringResource(R.string.about_measures)) {
         Text(stringResource(R.string.about_cff))
         Text(stringResource(R.string.about_how, Estimator.RUNS_PER_TEST))
@@ -198,7 +199,13 @@ fun AboutPage(mail: Mail, onBack: () -> Unit) = Page(stringResource(R.string.abo
     Block(stringResource(R.string.about_useful)) {
         Text(stringResource(R.string.about_same))
         Text(stringResource(R.string.about_compare))
-        Text(stringResource(R.string.about_usual, Assessment.RESULTS_NEEDED))
+        Text(stringResource(R.string.about_usual, Assessment.DAYS_NEEDED, Assessment.DAYS_KEPT))
+        var asksRestart by remember { mutableStateOf(false) }
+        if (store.results.isNotEmpty()) TextButton({ asksRestart = true }) { Text(stringResource(R.string.restart)) }
+        store.restart?.let { Note(stringResource(R.string.restart_since, day(it))) }
+        if (asksRestart) AlertDialog({ asksRestart = false }, { TextButton({ store.restartComparison(); asksRestart = false }) { Text(stringResource(R.string.restart_yes)) } },
+            dismissButton = { TextButton({ asksRestart = false }) { Text(stringResource(R.string.cancel)) } },
+            title = { Text(stringResource(R.string.restart_ask)) }, text = { Text(stringResource(R.string.restart_why)) })
     }
     Block(stringResource(R.string.colors)) {
         for ((level, meaning) in listOf(

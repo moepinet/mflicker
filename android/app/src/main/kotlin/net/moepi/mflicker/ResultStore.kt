@@ -5,11 +5,14 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.util.AtomicFile
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.FileProvider
 import java.io.File
+import java.time.LocalDateTime
+import java.time.temporal.ChronoUnit
 
 /** Keeps the results in the private file results.csv of the app. */
 class ResultStore(private val context: Context) {
@@ -20,8 +23,22 @@ class ResultStore(private val context: Context) {
     fun add(result: TestResult) = save(results + result)
     fun delete(result: TestResult) = save(results - result)
 
-    /** Compares this result with the ones from before it. */
-    fun assessment(result: TestResult) = Assessment(result, results.filter { it.date < result.date })
+    private val settings = context.getSharedPreferences("app", Context.MODE_PRIVATE)
+    /** From here on the app learns the usual value anew, null if the user never asked for that. */
+    var restart by mutableStateOf(settings.getString("comparisonRestart", null)?.let(LocalDateTime::parse))
+        private set
+    private val assessments by derivedStateOf { Assessment.all(results, restart) }
+
+    /** Compares this result with the person's usual value on that day. */
+    fun assessment(result: TestResult) = assessments[result.date] ?: Assessment(result, 0, null)
+
+    /** Days with a reliable test so far, for the hint that there are not enough yet. */
+    val daysKnown get() = Assessment.daysKnown(results, restart)
+
+    /** Only tests from now on count for the comparison. All results stay. */
+    fun restartComparison() {
+        restart = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS).also { settings.edit().putString("comparisonRestart", it.toString()).apply() }
+    }
 
     private fun save(new: List<TestResult>) {
         results = new

@@ -10,8 +10,8 @@ android {
         applicationId = "net.moepi.mflicker"
         minSdk = 35          // Android 15: the first version that tells an app when a picture really appeared
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
     buildTypes {
         release {

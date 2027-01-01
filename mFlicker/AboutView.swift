@@ -2,7 +2,9 @@ import SwiftUI
 
 /// What the test measures, how to do it, and what happens to the results (nothing leaves the phone).
 struct AboutView: View {
+    @EnvironmentObject private var store: ResultStore
     @Environment(\.dismiss) private var dismiss
+    @State private var asksRestart = false
 
     var body: some View {
         NavigationStack {
@@ -14,7 +16,13 @@ struct AboutView: View {
                 Section("How to get useful values") {
                     Text("Always use the same phone, the same room light, and about 40 cm of distance. Turn off Night Shift, True Tone, and Auto-Brightness.")
                     Text("Compare only your own values from the same phone. The numbers are not comparable with those of other people or of devices in a clinic.")
-                    Text("After \(Assessment.resultsNeeded) reliable tests, the app compares each new value with your usual one: the value that a quarter of your reliable tests of the last 90 days exceed.")
+                    Text("The app takes the middle value of each day. After \(Assessment.daysNeeded) days with reliable tests, it compares each new value with your usual one: the value that a quarter of these days exceed. Only the last \(Assessment.daysKept) days count. Days that are 3 Hz or more below your usual value do not count, so that bad days cannot lower it.")
+                    if !store.results.isEmpty {
+                        Button("Learn my usual value anew …") { asksRestart = true }
+                    }
+                    if let restart = store.restart {
+                        Text("Only tests since \(restart.formatted(date: .abbreviated, time: .shortened)) count for the comparison.").font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
                 Section {
                     color(.green, "less than 2 Hz below your usual value")
@@ -37,6 +45,12 @@ struct AboutView: View {
                     LabeledContent("Version", value: Mail.version)
                     LabeledContent("Developer", value: "Stephan Günther")
                 }
+            }
+            .alert("Learn your usual value anew?", isPresented: $asksRestart) {
+                Button("Learn anew", role: .destructive) { store.restartComparison() }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This makes sense after a change of phone, for example. Only tests from now on count for the comparison. Your earlier results stay as they are. This cannot be undone.")
             }
             .navigationTitle("About mFlicker")
             .navigationBarTitleDisplayMode(.inline)

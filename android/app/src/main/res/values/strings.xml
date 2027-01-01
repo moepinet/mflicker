@@ -24,7 +24,7 @@
     <string name="guide_none">If you see no flicker, do nothing. That is normal: some flickers are too fast for everyone.</string>
     <string name="guide_length">There are %1$d flickers. It takes a bit more than a minute.</string>
     <string name="guide_often">How often</string>
-    <string name="guide_first_week">**First week:** once a day, on days when you feel as usual. After %1$d reliable tests, the app knows your usual value.</string>
+    <string name="guide_first_week">**First week:** once a day, on days when you feel as usual. After %1$d days with reliable tests, the app knows your usual value.</string>
     <string name="guide_later">**After that:** once a day, or at least once a week, best at about the same time of day.</string>
     <string name="guide_more">More than one test a day is fine. Take a break in between, because tired eyes change the value.</string>
     <string name="guide_repeat">If a test was not reliable, repeat it once in a quiet moment.</string>
@@ -36,8 +36,8 @@
     <string name="guide_limit">mFlicker is not a medical device. If you feel unwell, get medical help, whatever the app shows.</string>
     <string name="guide_read">I have read this</string>
     <string name="done">Done</string>
-    <string name="none_title">No comparison yet</string>
-    <string name="none_text">Test %1$d of %2$d. The app first learns what is usual for you. Best do these tests on days when you feel well.</string>
+    <string name="none_title">Not enough days with tests yet</string>
+    <string name="none_text">Day %1$d of %2$d. The app first learns what is usual for you. Best do these tests on days when you feel well.</string>
     <string name="unreliable_title">Not reliable</string>
     <string name="unreliable_text">The answers do not fit together. Repeat the test once in a quiet moment.</string>
     <string name="below">%1$s Hz below your usual value</string>
@@ -63,7 +63,7 @@
     <string name="about_useful">How to get useful values</string>
     <string name="about_same">Always use the same phone, the same room light, and about 40 cm of distance. Turn off Night Light, adaptive color, and adaptive brightness.</string>
     <string name="about_compare">Compare only your own values from the same phone. The numbers are not comparable with those of other people, of other phones, or of devices in a clinic.</string>
-    <string name="about_usual">After %1$d reliable tests, the app compares each new value with your usual one: the value that a quarter of your reliable tests of the last 90 days exceed.</string>
+    <string name="about_usual">The app takes the middle value of each day. After %1$d days with reliable tests, it compares each new value with your usual one: the value that a quarter of these days exceed. Only the last %2$d days count. Days that are 3 Hz or more below your usual value do not count, so that bad days cannot lower it.</string>
     <string name="colors">Colors</string>
     <string name="color_green">less than 2 Hz below your usual value</string>
     <string name="color_yellow">2 to 3 Hz below</string>
@@ -103,4 +103,10 @@
     <string name="failed_slow_display">This display runs at %1$d Hz instead of 120 Hz. Turn off Battery Saver, and choose the high refresh rate in the display settings.</string>
     <string name="progress">%1$d of %2$d</string>
     <string name="mail_text">App ID: %1$s\nmFlicker %2$s, %3$s, Android %4$s\n\nThe attached file mflicker-%5$s.csv has one line per test: date and time, value in Hz, uncertainty, reaction time, taps without flicker, clear flickers missed, repeated flickers, and the frequency of every flicker with y (seen) or n (not seen).\n\nI agree that the developer uses it to check and improve the test.\n</string>
+    <string name="restart">Learn my usual value anew …</string>
+    <string name="restart_since">Only tests since %1$s count for the comparison.</string>
+    <string name="restart_ask">Learn your usual value anew?</string>
+    <string name="restart_yes">Learn anew</string>
+    <string name="restart_why">This makes sense after a change of phone, for example. Only tests from now on count for the comparison. Your earlier results stay as they are. This cannot be undone.</string>
+    <string name="days_missing">Not enough days with tests yet: %1$d of %2$d. After that, the app compares your tests and shows colors.</string>
 </resources>

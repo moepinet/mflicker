@@ -2,6 +2,7 @@
 //   cd android && kotlinc app/src/main/kotlin/net/moepi/mflicker/{Stimulus,Estimator,TestResult,Assessment,TestSession}.kt check/Check.kt \
 //     -include-runtime -d /tmp/check.jar && java -jar /tmp/check.jar [frequencies and answers, for example 32.0y 45.0n ...]
 import java.time.LocalDateTime
+import java.util.Locale
 import kotlin.math.*
 import kotlin.random.Random
 import net.moepi.mflicker.*
@@ -27,15 +28,26 @@ fun main(args: Array<String>) {
         val m = all.map { it.threshold }.average()
         println("%8.1f %17.1f %13.2f %14.2f %18.2f".format(truth, width, m, sqrt(all.sumOf { (it.threshold - m).pow(2) } / 3999), all.map { it.uncertainty }.average()))
     }
-    println("\nAssessment after 10 earlier tests, own value 40 Hz that varies by 1.2 Hz (4000 each)\n  today     green    yellow    orange       red   no color")
+    println("\nAssessment after 10 earlier days, own value 40 Hz that varies by 1.2 Hz (4000 each)\n  today     green    yellow    orange       red   no color")
     for (drop in listOf(0, 2, 3, 4, 5, 7)) {
         val now = LocalDateTime.now()
         val count = List(4000) {
             val earlier = List(10) { test(40 + 1.2 * normal(), 1.2, now.minusDays(it + 1L)) }
-            Assessment(test(40.0 - drop + if (drop == 0) 1.2 * normal() else 0.0, 1.2, now), earlier).level
+            val today = test(40.0 - drop + if (drop == 0) 1.2 * normal() else 0.0, 1.2, now)
+            Assessment.all(earlier + today).getValue(now).level
         }.groupingBy { it }.eachCount()
         println("  -$drop Hz " + with(Assessment.Level.entries) { drop(1) + first() }.joinToString("") { "%8.1f %%".format((count[it] ?: 0) / 40.0) })
     }
+    // The same fixed example as in check/main.swift.
+    fun at(day: Int, hour: Int, hz: Double, falseTaps: Int = 0) =
+        TestResult(LocalDateTime.of(2027, 3, 1, hour, 0).plusDays(day - 1L), hz, 0.6, 500, falseTaps, 0, 0, emptyList())
+    val example = listOf(at(1, 8, 41.0), at(1, 12, 43.0), at(1, 18, 42.5), at(2, 8, 42.0), at(2, 18, 41.0), at(3, 8, 43.0), at(3, 9, 30.0, 5), at(4, 8, 40.5), at(5, 8, 42.0),
+        at(6, 8, 38.0), at(6, 18, 39.0), at(7, 8, 41.0), at(8, 8, 42.0), at(8, 18, 42.0), at(95, 8, 42.0))
+    fun line(restart: LocalDateTime?) = Assessment.all(example, restart).let { all -> example.joinToString(" ") { r -> all.getValue(r.date).difference?.let { "%.3f".format(Locale.ROOT, it) } ?: "-" } }
+    check(line(null) == "- - - - - - - - - -4.500 -3.500 -1.500 -0.375 -0.375 -") { line(null) }
+    check(line(at(8, 12, 0.0).date) == "- - - - - - - - - -4.500 -3.500 -1.500 -0.375 - -") { line(at(8, 12, 0.0).date) }
+    check(Assessment.daysKnown(example.take(9), null, at(5, 20, 0.0).date.toLocalDate()) == 5 && Assessment.daysKnown(example, at(8, 12, 0.0).date, at(9, 8, 0.0).date.toLocalDate()) == 2)
+    println("\nFixed example: as expected")
     // Whole tests on a clock of 120 pictures per second, with a robot as observer and one missed picture.
     val ends = List(300) {
         var outcome: TestSession.Outcome? = null
