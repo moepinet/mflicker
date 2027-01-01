@@ -24,9 +24,9 @@ struct ResultView: View {
             }
             Section("Value") {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(String(format: "%.1f Hz", result.threshold))
+                    Text(verbatim: "\(result.threshold.oneDecimal) Hz")
                         .font(.system(size: 44, weight: .semibold, design: .rounded))
-                    Text(String(format: "± %.1f", result.uncertainty)).font(.title3).foregroundStyle(.secondary)
+                    Text(verbatim: "± \(result.uncertainty.oneDecimal)").font(.title3).foregroundStyle(.secondary)
                 }
                 LabeledContent("Reaction time", value: "\(result.reaction) ms")
                 LabeledContent("Taps without flicker", value: "\(result.falseTaps)")
@@ -46,19 +46,20 @@ struct ResultView: View {
     }
 
     private var chart: some View {
+        let seen = String(localized: "Seen"), notSeen = String(localized: "Not seen")
         let speeds = result.runs.map(\.frequency) + [result.threshold]
         return Chart {
             RuleMark(y: .value("Hz", result.threshold))
                 .foregroundStyle(.red).lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
             ForEach(Array(result.runs.enumerated()), id: \.offset) { index, run in
                 PointMark(x: .value("Flicker", index + 1), y: .value("Hz", run.frequency))
-                    .foregroundStyle(by: .value("Answer", run.seen ? "Seen" : "Not seen"))
-                    .symbol(by: .value("Answer", run.seen ? "Seen" : "Not seen"))
+                    .foregroundStyle(by: .value("Answer", run.seen ? seen : notSeen))
+                    .symbol(by: .value("Answer", run.seen ? seen : notSeen))
                     .symbolSize(70)
             }
         }
-        .chartForegroundStyleScale(["Seen": Color.green, "Not seen": Color.gray])
-        .chartSymbolScale(["Seen": BasicChartSymbolShape.circle, "Not seen": BasicChartSymbolShape.cross])
+        .chartForegroundStyleScale([seen: Color.green, notSeen: Color.gray])
+        .chartSymbolScale([seen: BasicChartSymbolShape.circle, notSeen: BasicChartSymbolShape.cross])
         .chartXScale(domain: 0.5...(Double(result.runs.count) + 0.5))
         .chartXAxis { AxisMarks(values: .stride(by: 2)) }
         .chartYScale(domain: (speeds.min()! - 2)...(speeds.max()! + 2))

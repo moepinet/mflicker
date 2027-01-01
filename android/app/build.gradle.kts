@@ -10,8 +10,8 @@ android {
         applicationId = "net.moepi.mflicker"
         minSdk = 35          // Android 15: the first version that tells an app when a picture really appeared
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
     buildTypes {
         release {
@@ -26,6 +26,10 @@ android {
         }
     }
     buildFeatures { compose = true }
+    androidResources {
+        generateLocaleConfig = true          // lets Android offer the language for this app alone
+        localeFilters += listOf("en", "de")  // without the other languages of the libraries, or French before German gives English
+    }
 }
 
 dependencies {

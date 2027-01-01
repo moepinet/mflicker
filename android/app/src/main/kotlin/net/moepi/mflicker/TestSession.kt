@@ -20,8 +20,12 @@ import kotlin.random.Random
 class TestSession(now: Double, usual: Double?, private val robot: Double?, private val random: Random = Random.Default) {
     sealed interface Outcome {
         data class Finished(val result: TestResult) : Outcome
-        data class Failed(val message: String) : Outcome
+        /** [hz] is the pace of the display, only for [Reason.SLOW_DISPLAY]. */
+        data class Failed(val reason: Reason, val hz: Int = 0) : Outcome
     }
+
+    /** Why a test ended without a value. */
+    enum class Reason { TOO_MANY_TAPS, MISSED_PICTURES, TOO_LOW, TOO_HIGH, NO_GRAPHICS, NO_PICTURE_TIMES, SLOW_DISPLAY }
 
     var onOutcome: (Outcome) -> Unit = {}
     /** Called with the number of finished flickers. */
@@ -57,7 +61,7 @@ class TestSession(now: Double, usual: Double?, private val robot: Double?, priva
         if (time < onset + SHORTEST_REACTION) {
             // The very first seconds are for finding the dot: a tap there is no mistake.
             if (estimator.runs.isNotEmpty() || time > onset - 1) falseTaps++
-            if (falseTaps > FALSE_TAPS_ALLOWED) fail("Too many taps while the dot was steady. Tap only when you see it flicker.")
+            if (falseTaps > FALSE_TAPS_ALLOWED) fail(Reason.TOO_MANY_TAPS)
             else planTrial(time)
         } else {
             tapTime = time
@@ -80,15 +84,15 @@ class TestSession(now: Double, usual: Double?, private val robot: Double?, priva
     private fun closeTrial(time: Double) {
         if (missedPicture) {
             repeated++
-            return if (repeated > REPEATS_ALLOWED) fail("The display misses too many pictures. Close other apps, let the phone cool down, and try again.")
+            return if (repeated > REPEATS_ALLOWED) fail(Reason.MISSED_PICTURES)
             else planTrial(time)
         }
         tapTime?.let { reactions += it - onset }
         estimator.record(tapTime != null)
         onProgress(estimator.runs.size)
         if (!estimator.isFinished) return planTrial(time)
-        if (estimator.estimate < Stimulus.LOWEST) return fail("No value: even slow flicker was missed. Check the brightness and try once more.")
-        if (estimator.estimate > Stimulus.HIGHEST) return fail("No value: flicker was seen at every speed. Tap only when you are sure, and try once more.")
+        if (estimator.estimate < Stimulus.LOWEST) return fail(Reason.TOO_LOW)
+        if (estimator.estimate > Stimulus.HIGHEST) return fail(Reason.TOO_HIGH)
         val median = reactions.sorted().let { if (it.isEmpty()) 0.0 else it[it.size / 2] }
         end(Outcome.Finished(TestResult(LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS), estimator.estimate, estimator.uncertainty,
             (median * 1000).roundToInt(), falseTaps, estimator.missedEasy, repeated, estimator.runs.toList())))
@@ -108,7 +112,7 @@ class TestSession(now: Double, usual: Double?, private val robot: Double?, priva
         }
     }
 
-    private fun fail(message: String) = end(Outcome.Failed(message))
+    private fun fail(reason: Reason) = end(Outcome.Failed(reason))
 
     private fun end(outcome: Outcome) {
         isOver = true

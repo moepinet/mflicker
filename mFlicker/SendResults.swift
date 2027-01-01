@@ -27,7 +27,7 @@ enum Mail {
     }
 
     static var text: String {
-        "App ID: \(appID)\nmFlicker \(version), \(model), iOS \(UIDevice.current.systemVersion)\n\nThe attached file mflicker-\(appID).csv has one line per test: date and time, value in Hz, uncertainty, reaction time, taps without flicker, clear flickers missed, repeated flickers, and the frequency of every flicker with y (seen) or n (not seen).\n\nI agree that the developer uses it to check and improve the test.\n"
+        String(localized: "App ID: \(appID)\nmFlicker \(version), \(model), iOS \(UIDevice.current.systemVersion)\n\nThe attached file mflicker-\(appID).csv has one line per test: date and time, value in Hz, uncertainty, reaction time, taps without flicker, clear flickers missed, repeated flickers, and the frequency of every flicker with y (seen) or n (not seen).\n\nI agree that the developer uses it to check and improve the test.\n")
     }
 }
 

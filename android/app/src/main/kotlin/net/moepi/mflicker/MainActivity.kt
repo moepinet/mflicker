@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
@@ -60,16 +61,16 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme(darkColorScheme(primary = Color(0xFFFF453A), onPrimary = Color.White, background = Color.Black, surface = Color.Black, surfaceContainer = Color(0xFF1C1C1E))) {
                 Surface(Modifier.fillMaxSize()) {
-                    var message by remember { mutableStateOf<String?>(null) }
+                    var failed by remember { mutableStateOf<TestSession.Outcome.Failed?>(null) }
                     // At the first start, the instructions close only with their button, so that nobody misses the warning.
                     BackHandler(page != Page.Home && (page != Page.Guide || guideWasRead)) { page = Page.Home }
                     val share = { startActivity(Intent.createChooser(Mail.sending(store.copyToShare("results.csv")), null)) }
                     when (val p = page) {
-                        Page.Home -> HomePage(store, message, { message = null; page = Page.Test }, share) { page = it }
+                        Page.Home -> HomePage(store, failed, { failed = null; page = Page.Test }, share) { page = it }
                         Page.Test -> TestPage(store.results.lastOrNull()?.threshold, robot) { outcome ->
                             page = when (outcome) {
                                 is TestSession.Outcome.Finished -> { store.add(outcome.result); Page.Result(outcome.result) }
-                                is TestSession.Outcome.Failed -> { message = outcome.message; Page.Home }
+                                is TestSession.Outcome.Failed -> { failed = outcome; Page.Home }
                                 null -> Page.Home
                             }
                         }
@@ -112,8 +113,8 @@ class MainActivity : ComponentActivity() {
         }
         Box(Modifier.fillMaxSize().background(Color.Black)) {
             AndroidView({ FlickerView(it, usual, robot, { n -> finished = n }, onEnd) }, Modifier.fillMaxSize(), onRelease = { it.stop() })
-            TextButton({ onEnd(null) }, Modifier.align(Alignment.TopEnd).padding(24.dp)) { Text("Cancel", color = Color.Gray.copy(alpha = 0.6f)) }
-            Text("$finished of ${Estimator.RUNS_PER_TEST}", Modifier.align(Alignment.BottomCenter).padding(24.dp), Color.Gray.copy(alpha = 0.6f), style = MaterialTheme.typography.bodySmall)
+            TextButton({ onEnd(null) }, Modifier.align(Alignment.TopEnd).padding(24.dp)) { Text(stringResource(R.string.cancel), color = Color.Gray.copy(alpha = 0.6f)) }
+            Text(stringResource(R.string.progress, finished, Estimator.RUNS_PER_TEST), Modifier.align(Alignment.BottomCenter).padding(24.dp), Color.Gray.copy(alpha = 0.6f), style = MaterialTheme.typography.bodySmall)
         }
     }
 }

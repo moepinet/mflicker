@@ -63,7 +63,7 @@ class FlickerView(
             if (isStopped) return@post
             gl?.release()
             gl = runCatching { Dot(holder.surface, width, height, radius) }.getOrNull()
-            if (gl == null) return@post finish(TestSession.Outcome.Failed("The graphics of this device could not be started."))
+            if (gl == null) return@post finish(TestSession.Outcome.Failed(TestSession.Reason.NO_GRAPHICS))
             if (session == null) {
                 session = TestSession(System.nanoTime() / 1e9, usual, robot).also { s ->
                     s.onProgress = { n -> post { onProgress(n) } }
@@ -110,7 +110,7 @@ class FlickerView(
         val level = session.level(shownAt / 1e9)
         if (isStopped) return
         if (robot == null) {
-            if (!paceIsChecked && ++pictures > 1200) return finish(TestSession.Outcome.Failed("This phone does not tell when its pictures really appear, so the test cannot be checked here."))
+            if (!paceIsChecked && ++pictures > 1200) return finish(TestSession.Outcome.Failed(TestSession.Reason.NO_PICTURE_TIMES))
             runCatching { applyTransactionToFrame(SurfaceControl.Transaction().addTransactionCompletedListener(fences, ::report)) }
         }
         dot.draw(level, shownAt)
@@ -138,7 +138,7 @@ class FlickerView(
             paceIsChecked = true
             val median = firstIntervals.takeLast(120).sorted()[60]
             if (median !in 0.95 / Stimulus.FRAME_RATE..1.05 / Stimulus.FRAME_RATE) {
-                finish(TestSession.Outcome.Failed("This display runs at ${(1 / median).roundToInt()} Hz instead of 120 Hz. Turn off Battery Saver, and choose the high refresh rate in the display settings."))
+                finish(TestSession.Outcome.Failed(TestSession.Reason.SLOW_DISPLAY, (1 / median).roundToInt()))
             }
         } else if (interval > 1.5 / Stimulus.FRAME_RATE) {
             session.pictureMissed(time / 1e9)

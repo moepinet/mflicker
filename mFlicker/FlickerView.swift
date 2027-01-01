@@ -87,7 +87,7 @@ final class FlickerUIView: UIView, CAMetalDisplayLinkDelegate {
     }
 
     private func start() {
-        guard pipeline != nil else { return onOutcome(.failed("The graphics of this device could not be started.")) }
+        guard pipeline != nil else { return onOutcome(.failed(String(localized: "The graphics of this device could not be started."))) }
         session = TestSession(now: CACurrentMediaTime(), usual: usual, robot: robot)
         session?.onProgress = onProgress
         session?.onOutcome = { [weak self] outcome in
@@ -148,7 +148,7 @@ final class FlickerUIView: UIView, CAMetalDisplayLinkDelegate {
             let median = firstIntervals.suffix(120).sorted()[60]
             if median > 1.1 / Stimulus.frameRate, robot == nil {
                 stop()
-                onOutcome(.failed("This display runs at \(Int((1 / median).rounded())) Hz instead of 120 Hz. Turn off Low Power Mode, and turn off Limit Frame Rate under Accessibility > Motion."))
+                onOutcome(.failed(String(localized: "This display runs at \(Int((1 / median).rounded())) Hz instead of 120 Hz. Turn off Low Power Mode, and turn off Limit Frame Rate under Accessibility > Motion.")))
             }
         } else if interval > 1.5 / Stimulus.frameRate, robot == nil {
             session.pictureMissed(at: time)

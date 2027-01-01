@@ -44,7 +44,7 @@ struct AboutView: View {
         }
     }
 
-    private func color(_ level: Assessment.Level, _ meaning: String) -> some View {
+    private func color(_ level: Assessment.Level, _ meaning: LocalizedStringKey) -> some View {
         Label { Text(meaning) } icon: { Image(systemName: level.symbol).foregroundStyle(level.color) }
     }
 }

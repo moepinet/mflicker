@@ -35,10 +35,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.SpanStyle
@@ -49,6 +51,7 @@ import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.ceil
 
 private val quiet = Color(0xFF98989F)
@@ -62,29 +65,37 @@ val Assessment.Level.color get() = when (this) {
     Assessment.Level.RED -> Color(0xFFFF453A)
 }
 
-private fun number(format: String, value: Double) = format.format(Locale.ROOT, value)
+/** For the screen, with the decimal sign of the phone. The file results.csv always has a point. */
+private fun number(format: String, value: Double) = format.format(Locale.getDefault(Locale.Category.FORMAT), value)
 private fun day(date: LocalDateTime) = date.format(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT))
 
 @Composable
-fun HomePage(store: ResultStore, message: String?, onStart: () -> Unit, onShare: () -> Unit, open: (Page) -> Unit) = Page("mFlicker", {
-    if (store.results.isNotEmpty()) TextButton(onShare) { Text("Share") }
-    TextButton({ open(Page.About) }) { Text("About") }
+fun HomePage(store: ResultStore, failed: TestSession.Outcome.Failed?, onStart: () -> Unit, onShare: () -> Unit, open: (Page) -> Unit) = Page("mFlicker", {
+    if (store.results.isNotEmpty()) TextButton(onShare) { Text(stringResource(R.string.share)) }
+    TextButton({ open(Page.About) }) { Text(stringResource(R.string.about)) }
 }) {
     Block {
-        Text(buildAnnotatedString {
-            append("Look at the red dot. It is steady at first. ")
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append("Tap anywhere as soon as you see it flicker.") }
-            append(" If you see no flicker, do nothing.")
-        })
-        Note("${Estimator.RUNS_PER_TEST} flickers, a bit more than a minute. Always use the same screen, the same room light, and about 40 cm of distance. Turn off Night Light, adaptive color, and adaptive brightness.")
-        Note("Flickering light can trigger seizures in people who are sensitive to it. Stop if anything feels odd.")
-        Button(onStart, Modifier.fillMaxWidth()) { Text("Start", fontWeight = FontWeight.SemiBold) }
-        TextButton({ open(Page.Guide) }) { Text("Instructions") }
+        Text(bold(stringResource(R.string.home_task)))
+        Note(stringResource(R.string.home_setup, Estimator.RUNS_PER_TEST))
+        Note(stringResource(R.string.home_warning))
+        Button(onStart, Modifier.fillMaxWidth()) { Text(stringResource(R.string.start), fontWeight = FontWeight.SemiBold) }
+        TextButton({ open(Page.Guide) }) { Text(stringResource(R.string.instructions)) }
     }
-    message?.let { Block { Text(it, color = Assessment.Level.ORANGE.color) } }
-    if (store.results.size >= 2) Block("Course") { Course(store) }
+    failed?.let {
+        val text = when (it.reason) {
+            TestSession.Reason.TOO_MANY_TAPS -> stringResource(R.string.failed_too_many_taps)
+            TestSession.Reason.MISSED_PICTURES -> stringResource(R.string.failed_missed_pictures)
+            TestSession.Reason.TOO_LOW -> stringResource(R.string.failed_too_low)
+            TestSession.Reason.TOO_HIGH -> stringResource(R.string.failed_too_high)
+            TestSession.Reason.NO_GRAPHICS -> stringResource(R.string.failed_no_graphics)
+            TestSession.Reason.NO_PICTURE_TIMES -> stringResource(R.string.failed_no_picture_times)
+            TestSession.Reason.SLOW_DISPLAY -> stringResource(R.string.failed_slow_display, it.hz)
+        }
+        Block { Text(text, color = Assessment.Level.ORANGE.color) }
+    }
+    if (store.results.size >= 2) Block(stringResource(R.string.course)) { Course(store) }
     if (store.results.isNotEmpty()) {
-        Block("All tests") {
+        Block(stringResource(R.string.all_tests)) {
             for (result in store.results.asReversed()) {
                 val assessment = store.assessment(result)
                 Row(Modifier.fillMaxWidth().clickable { open(Page.Result(result)) }.padding(vertical = 8.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
@@ -96,129 +107,136 @@ fun HomePage(store: ResultStore, message: String?, onStart: () -> Unit, onShare:
             }
         }
         Block {
-            TextButton(onShare) { Text("Share all results …") }
-            TextButton({ open(Page.Send) }) { Text("Send results to the developer …") }
-            Note("The mail to the developer is optional, and you send it yourself.")
+            TextButton(onShare) { Text(stringResource(R.string.share_all)) }
+            TextButton({ open(Page.Send) }) { Text(stringResource(R.string.send_all)) }
+            Note(stringResource(R.string.send_optional))
         }
     }
 }
 
 /** What to do, how often, and what the colors mean. Shown at the first start, and again with the button on the first page. */
 @Composable
-fun GuidePage(isFirstStart: Boolean, onDone: () -> Unit) = Page(if (isFirstStart) "Welcome to mFlicker" else "Instructions", {}) {
-    Block("Before you start") {
-        Text("Flickering light can trigger seizures in people who are sensitive to it. Do not use the app if this could apply to you, and stop if anything feels odd.", color = Assessment.Level.ORANGE.color)
+fun GuidePage(isFirstStart: Boolean, onDone: () -> Unit) = Page(stringResource(if (isFirstStart) R.string.welcome else R.string.instructions), {}) {
+    Block(stringResource(R.string.guide_before)) {
+        Text(stringResource(R.string.guide_warning), color = Assessment.Level.ORANGE.color)
     }
-    Block("Get ready") {
-        Text("Sit down in a quiet place, always with about the same light in the room. Wear your glasses if you need them.")
-        Text("Hold the phone about 40 cm away. That is about the length of your forearm and hand.")
-        Text("Turn off Battery Saver, Night Light, adaptive color, and adaptive brightness. The app sets the brightness itself.")
+    Block(stringResource(R.string.guide_ready)) {
+        Text(stringResource(R.string.guide_place))
+        Text(stringResource(R.string.guide_distance))
+        Text(stringResource(R.string.guide_settings))
     }
-    Block("The test") {
-        Text("Look at the red dot. It is steady at first.")
-        Text("Tap anywhere as soon as you see it flicker.", fontWeight = FontWeight.Bold)
-        Text("If you see no flicker, do nothing. That is normal: some flickers are too fast for everyone.")
-        Text("There are ${Estimator.RUNS_PER_TEST} flickers. It takes a bit more than a minute.")
+    Block(stringResource(R.string.guide_test)) {
+        Text(stringResource(R.string.guide_look))
+        Text(bold(stringResource(R.string.guide_tap)))
+        Text(stringResource(R.string.guide_none))
+        Text(stringResource(R.string.guide_length, Estimator.RUNS_PER_TEST))
     }
-    Block("How often") {
-        Step("First week:", "once a day, on days when you feel as usual. After ${Assessment.RESULTS_NEEDED} reliable tests, the app knows your usual value.")
-        Step("After that:", "once a day, or at least once a week, best at about the same time of day.")
-        Text("More than one test a day is fine. Take a break in between, because tired eyes change the value.")
-        Text("If a test was not reliable, repeat it once in a quiet moment.")
-        Note("These are practical suggestions, not medical advice.")
+    Block(stringResource(R.string.guide_often)) {
+        Text(bold(stringResource(R.string.guide_first_week, Assessment.RESULTS_NEEDED)))
+        Text(bold(stringResource(R.string.guide_later)))
+        Text(stringResource(R.string.guide_more))
+        Text(stringResource(R.string.guide_repeat))
+        Note(stringResource(R.string.guide_advice))
     }
-    Block("What the result means") {
-        Text("The result is a frequency in Hz. Above it, flickering light looks steady to you. Compare it only with your own values from this phone.")
-        Text("The color shows how far you are below your usual value: green is close to it, red is far below.")
-        Text("One low value alone says little. Being tired is enough to lower it. Repeat the test later.")
+    Block(stringResource(R.string.guide_result)) {
+        Text(stringResource(R.string.guide_hz))
+        Text(stringResource(R.string.guide_color))
+        Text(stringResource(R.string.guide_low))
     }
-    Block { Text("mFlicker is not a medical device. If you feel unwell, get medical help, whatever the app shows.") }
-    Button(onDone, Modifier.fillMaxWidth()) { Text(if (isFirstStart) "I have read this" else "Done", fontWeight = FontWeight.SemiBold) }
+    Block { Text(stringResource(R.string.guide_limit)) }
+    Button(onDone, Modifier.fillMaxWidth()) { Text(stringResource(if (isFirstStart) R.string.guide_read else R.string.done), fontWeight = FontWeight.SemiBold) }
 }
 
 /** Overview of one test: the rough assessment, the value, and every single flicker. */
 @Composable
 fun ResultPage(result: TestResult, assessment: Assessment, onShare: () -> Unit, onDelete: () -> Unit, onBack: () -> Unit) = Page(day(result.date), {
-    TextButton(onShare) { Text("Share") }
-    TextButton(onBack) { Text("Done") }
+    TextButton(onShare) { Text(stringResource(R.string.share)) }
+    TextButton(onBack) { Text(stringResource(R.string.done)) }
 }) {
     var asksDelete by remember { mutableStateOf(false) }
+    val difference = assessment.difference
+    val (title, text) = when {
+        !result.isReliable -> stringResource(R.string.unreliable_title) to stringResource(R.string.unreliable_text)
+        difference == null -> stringResource(R.string.none_title) to stringResource(R.string.none_text, assessment.known + 1, Assessment.RESULTS_NEEDED)
+        else -> stringResource(if (difference < 0) R.string.below else R.string.above, number("%.1f", abs(difference))) to
+            stringResource(R.string.usual, number("%.1f", result.threshold - difference))
+    }
     Block {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             Dot(assessment.level)
-            Text(assessment.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         }
-        Text(assessment.text)
-        Note("A rough comparison with your own earlier tests, not a diagnosis.")
+        Text(text)
+        Note(stringResource(R.string.rough))
     }
-    Block("Value") {
+    Block(stringResource(R.string.value)) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(number("%.1f Hz", result.threshold), fontSize = 44.sp, fontWeight = FontWeight.SemiBold)
             Text(number("± %.1f", result.uncertainty), Modifier.padding(bottom = 8.dp), quiet, fontSize = 20.sp)
         }
-        Fact("Reaction time", "${result.reaction} ms")
-        Fact("Taps without flicker", "${result.falseTaps}")
-        Fact("Clear flickers missed", "${result.missedEasy}")
+        Fact(stringResource(R.string.reaction), "${result.reaction} ms")
+        Fact(stringResource(R.string.false_taps), "${result.falseTaps}")
+        Fact(stringResource(R.string.missed), "${result.missedEasy}")
     }
-    if (result.runs.isNotEmpty()) Block("All ${result.runs.size} flickers") {
+    if (result.runs.isNotEmpty()) Block(stringResource(R.string.all_flickers, result.runs.size)) {
         Flickers(result)
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { Text("● Seen", color = green); Text("✕ Not seen", color = quiet) }
-        Note("The line is your value: you see slower flicker below it and no flicker above it.")
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) { Text("● " + stringResource(R.string.seen), color = green); Text("✕ " + stringResource(R.string.not_seen), color = quiet) }
+        Note(stringResource(R.string.line))
     }
-    TextButton({ asksDelete = true }) { Text("Delete this test …") }
-    if (asksDelete) AlertDialog({ asksDelete = false }, { TextButton(onDelete) { Text("Delete") } },
-        dismissButton = { TextButton({ asksDelete = false }) { Text("Cancel") } }, text = { Text("Delete the test of ${day(result.date)}? This cannot be undone.") })
+    TextButton({ asksDelete = true }) { Text(stringResource(R.string.delete_this)) }
+    if (asksDelete) AlertDialog({ asksDelete = false }, { TextButton(onDelete) { Text(stringResource(R.string.delete)) } },
+        dismissButton = { TextButton({ asksDelete = false }) { Text(stringResource(R.string.cancel)) } }, text = { Text(stringResource(R.string.delete_ask, day(result.date))) })
 }
 
 /** What the test measures, how to do it, and what happens to the results (nothing leaves the phone). */
 @Composable
-fun AboutPage(mail: Mail, onBack: () -> Unit) = Page("About mFlicker", { TextButton(onBack) { Text("Done") } }) {
-    Block("What it measures") {
-        Text("A light that flickers fast enough looks steady. The frequency at which this happens is called the critical flicker frequency. It differs from person to person, and for one person it changes a little from day to day, for example when they are tired.")
-        Text("mFlicker finds this frequency for you: a red dot starts to flicker at a random moment, and you tap when you see it. After ${Estimator.RUNS_PER_TEST} flickers you get a value in Hz.")
+fun AboutPage(mail: Mail, onBack: () -> Unit) = Page(stringResource(R.string.about_title), { TextButton(onBack) { Text(stringResource(R.string.done)) } }) {
+    Block(stringResource(R.string.about_measures)) {
+        Text(stringResource(R.string.about_cff))
+        Text(stringResource(R.string.about_how, Estimator.RUNS_PER_TEST))
     }
-    Block("How to get useful values") {
-        Text("Always use the same phone, the same room light, and about 40 cm of distance. Turn off Night Light, adaptive color, and adaptive brightness.")
-        Text("Compare only your own values from the same phone. The numbers are not comparable with those of other people, of other phones, or of devices in a clinic.")
-        Text("After ${Assessment.RESULTS_NEEDED} reliable tests, the app compares each new value with your usual one: the value that a quarter of your reliable tests of the last 90 days exceed.")
+    Block(stringResource(R.string.about_useful)) {
+        Text(stringResource(R.string.about_same))
+        Text(stringResource(R.string.about_compare))
+        Text(stringResource(R.string.about_usual, Assessment.RESULTS_NEEDED))
     }
-    Block("Colors") {
+    Block(stringResource(R.string.colors)) {
         for ((level, meaning) in listOf(
-            Assessment.Level.GREEN to "less than 2 Hz below your usual value", Assessment.Level.YELLOW to "2 to 3 Hz below",
-            Assessment.Level.ORANGE to "3 to 4 Hz below", Assessment.Level.RED to "4 Hz or more below",
-            Assessment.Level.NONE to "no comparison yet, or not reliable",
+            Assessment.Level.GREEN to stringResource(R.string.color_green), Assessment.Level.YELLOW to stringResource(R.string.color_yellow),
+            Assessment.Level.ORANGE to stringResource(R.string.color_orange), Assessment.Level.RED to stringResource(R.string.color_red),
+            Assessment.Level.NONE to stringResource(R.string.color_none),
         )) Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { Dot(level); Text(meaning) }
-        Note("These limits are reasoned guesses, not taken from a study.")
+        Note(stringResource(R.string.color_note))
     }
-    Block("Warning") {
-        Text("Flickering light can trigger seizures in people who are sensitive to it. Do not use the app if this could apply to you, and stop if anything feels odd.")
-        Text("mFlicker is not a medical device. It does not diagnose anything, and it does not replace a doctor.")
+    Block(stringResource(R.string.warning)) {
+        Text(stringResource(R.string.guide_warning))
+        Text(stringResource(R.string.about_device))
     }
-    Block("Privacy") {
-        Text("mFlicker collects no data on its own.", fontWeight = FontWeight.Bold)
-        Text("There is no account, no advertising, no analytics, and no tracking. The app has no permission to use the internet, so it cannot send anything by itself.")
-        Text("Your results are stored only on this phone, in a private file of the app. They are not copied to a cloud backup. They go to someone else only if you send them yourself: with the share button to whoever you choose, or as a mail to the developer. The mail is optional, and the app shows before what is in it.")
-        Text("Open a test to delete it. If you delete the app, all results are deleted as well.")
+    Block(stringResource(R.string.privacy)) {
+        Text(stringResource(R.string.privacy_none), fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.privacy_net))
+        Text(stringResource(R.string.privacy_file))
+        Text(stringResource(R.string.privacy_delete))
     }
-    Block { Fact("Version", mail.version); Fact("Developer", "Stephan Günther") }
+    Block { Fact(stringResource(R.string.version), mail.version); Fact(stringResource(R.string.developer), "Stephan Günther") }
 }
 
 /** Says what is in the mail and who gets it, before the mail opens. */
 @Composable
-fun SendPage(store: ResultStore, mail: Mail, onBack: () -> Unit) = Page("Send Results", { TextButton(onBack) { Text("Close") } }) {
+fun SendPage(store: ResultStore, mail: Mail, onBack: () -> Unit) = Page(stringResource(R.string.send_title), { TextButton(onBack) { Text(stringResource(R.string.close)) } }) {
     var hasNoMail by remember { mutableStateOf(false) }
-    Block("Optional") { Text("The app works the same if you never do this. Nothing is sent until you tap Send in the mail yourself, and only this one mail is sent.") }
-    Block("The mail contains") {
-        Text((if (store.results.size == 1) "your test" else "all ${store.results.size} tests") + " with date, time, value, and answers")
-        Fact("Random app ID", mail.appID)
-        Fact("Phone and app", "${mail.model}, ${mail.version}")
-        Text("your mail address, because you are the sender")
+    Block(stringResource(R.string.optional)) { Text(stringResource(R.string.send_same)) }
+    Block(stringResource(R.string.send_contains)) {
+        Text(if (store.results.size == 1) stringResource(R.string.send_one) else stringResource(R.string.send_many, store.results.size))
+        Fact(stringResource(R.string.app_id), mail.appID)
+        Fact(stringResource(R.string.phone_app), "${mail.model}, ${mail.version}")
+        Text(stringResource(R.string.send_address))
     }
-    Block("Who gets it, and what for") {
-        Text("Stephan Günther, the developer (${Mail.ADDRESS}). He uses the results only to check and improve the test. He does not pass them on, and he deletes them if you ask him by mail.")
+    Block(stringResource(R.string.send_who)) {
+        Text(stringResource(R.string.send_developer, Mail.ADDRESS))
     }
-    Button({ hasNoMail = !mail.open(store) }, Modifier.fillMaxWidth()) { Text("I agree, open the mail") }
-    if (hasNoMail) Text("No mail app was found. You can use the share button on the first page instead.", color = Assessment.Level.ORANGE.color)
+    Button({ hasNoMail = !mail.open(store) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.send_agree)) }
+    if (hasNoMail) Text(stringResource(R.string.no_mail), color = Assessment.Level.ORANGE.color)
 }
 
 @Composable
@@ -239,14 +257,19 @@ private fun Block(title: String? = null, content: @Composable ColumnScope.() -> 
     }
 }
 
-@Composable
-private fun Step(start: String, text: String) = Text(buildAnnotatedString { withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(start) }; append(" $text") })
+/** Turns **words** into bold words. */
+private fun bold(text: String) = buildAnnotatedString {
+    text.split("**").forEachIndexed { i, part -> if (i % 2 == 1) withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(part) } else append(part) }
+}
 
 @Composable
 private fun Note(text: String) = Text(text, color = quiet, style = MaterialTheme.typography.bodySmall)
 
 @Composable
-private fun Fact(name: String, value: String) = Row(Modifier.fillMaxWidth()) { Text(name, Modifier.weight(1f)); Text(value, color = quiet) }
+private fun Fact(name: String, value: String) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp)) {
+    Text(name)
+    Text(value, Modifier.weight(1f), quiet, textAlign = TextAlign.End)
+}
 
 @Composable
 private fun Dot(level: Assessment.Level) = Box(Modifier.size(14.dp).run {

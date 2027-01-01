@@ -55,7 +55,7 @@ verbindet sich nie mit dem Internet und sendet von sich aus nichts, weder an den
   Datenschutzbehörde beschweren.
 - **App-ID:** Sie entsteht zufällig beim ersten Start der App, bleibt auf deinem Handy und wird mit der App gelöscht. Der
   Entwickler erfährt sie nur durch so eine Mail. Sie dient dazu, mehrere Mails aus derselben App zusammenzuführen.
-- **Löschen:** Auf dem iPhone wischst du einen Test nach links, auf Android öffnest du ihn und tippst auf „Delete“. Löschst du
+- **Löschen:** Auf dem iPhone wischst du einen Test nach links, auf Android öffnest du ihn und tippst auf „Löschen“. Löschst du
   die App, sind alle Ergebnisse auf dem Handy weg.
 - **Berechtigungen:** Die App fragt nach keinen. Auf Android hat sie auch keine Berechtigung für das Internet. Sie nutzt weder Kamera noch Mikrofon, Standort oder Apple Health.
 

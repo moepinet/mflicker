@@ -61,7 +61,7 @@ final class TestSession {
             // The very first seconds are for finding the dot: a tap there is no mistake.
             if !estimator.runs.isEmpty || time > onset - 1 { falseTaps += 1 }
             if falseTaps > Self.falseTapsAllowed {
-                end(.failed("Too many taps while the dot was steady. Tap only when you see it flicker."))
+                end(.failed(String(localized: "Too many taps while the dot was steady. Tap only when you see it flicker.")))
             } else {
                 planTrial(after: time)
             }
@@ -87,7 +87,7 @@ final class TestSession {
         if missedPicture {
             repeated += 1
             if repeated > Self.repeatsAllowed {
-                return end(.failed("The display misses too many pictures. Close other apps, let the phone cool down, and try again."))
+                return end(.failed(String(localized: "The display misses too many pictures. Close other apps, let the phone cool down, and try again.")))
             }
             return planTrial(after: time)
         }
@@ -96,10 +96,10 @@ final class TestSession {
         onProgress?(estimator.runs.count)
         guard estimator.isFinished else { return planTrial(after: time) }
         if estimator.estimate < Stimulus.lowest {
-            return end(.failed("No value: even slow flicker was missed. Check the brightness and try once more."))
+            return end(.failed(String(localized: "No value: even slow flicker was missed. Check the brightness and try once more.")))
         }
         if estimator.estimate > Stimulus.highest {
-            return end(.failed("No value: flicker was seen at every speed. Tap only when you are sure, and try once more."))
+            return end(.failed(String(localized: "No value: flicker was seen at every speed. Tap only when you are sure, and try once more.")))
         }
         let sorted = reactions.sorted()
         end(.finished(TestResult(date: Date(), threshold: estimator.estimate, uncertainty: estimator.uncertainty,

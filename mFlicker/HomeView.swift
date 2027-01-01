@@ -110,9 +110,9 @@ private struct ResultRow: View {
             Text(result.date, format: .dateTime.day().month().hour().minute())
             Spacer()
             if let difference = assessment.difference {
-                Text(String(format: "%+.1f", difference)).monospacedDigit().foregroundStyle(.secondary)
+                Text(difference.formatted(.number.precision(.fractionLength(1)).sign(strategy: .always()))).monospacedDigit().foregroundStyle(.secondary)
             }
-            Text(String(format: "%.1f Hz", result.threshold)).monospacedDigit().font(.headline)
+            Text(verbatim: "\(result.threshold.oneDecimal) Hz").monospacedDigit().font(.headline)
         }
     }
 }

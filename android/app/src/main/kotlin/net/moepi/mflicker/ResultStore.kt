@@ -52,9 +52,7 @@ class Mail(private val context: Context) {
     /** Values from different displays cannot be compared, so the model belongs to them. */
     val model = "${Build.MANUFACTURER} ${Build.MODEL}"
 
-    private val text get() = "App ID: $appID\nmFlicker $version, $model, Android ${Build.VERSION.RELEASE}\n\n" +
-        "The attached file mflicker-$appID.csv has one line per test: date and time, value in Hz, uncertainty, reaction time, taps without flicker, clear flickers missed, repeated flickers, and the frequency of every flicker with y (seen) or n (not seen).\n\n" +
-        "I agree that the developer uses it to check and improve the test.\n"
+    private val text get() = context.getString(R.string.mail_text, appID, version, model, Build.VERSION.RELEASE, appID)
 
     /** Opens the mail in the user's mail app, or a choice if there are several. False if there is none. */
     fun open(store: ResultStore): Boolean {

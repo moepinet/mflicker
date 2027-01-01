@@ -42,6 +42,8 @@ One test has 14 flickers and takes a bit more than a minute. The dot is steady. 
 be guessed) it flickers for 1.8 s. A tap anywhere means "seen". After each answer the app estimates the threshold and
 shows the next flicker right there. Every fourth flicker is 6 Hz slower and should be easy to see.
 
+The app speaks English and German. It follows the language of the phone and uses English for all other languages.
+
 At the first start, the app shows instructions: how to hold the phone, what to do, how often to test, and what the colors
 mean. It suggests one test a day in the first week, and after that one a day or at least one a week. A study with a home
 device used a similar rhythm: at least five tests a week for two weeks, then at least one a week
@@ -99,6 +101,7 @@ Check of the light and of the result, without a phone:
 | `TestSession.swift` | order of the runs, taps, invalid runs |
 | `FlickerView.swift` | draws the dot (Metal), checks the display timing |
 | `GuideView.swift` | the instructions, shown at the first start |
+| `Localizable.xcstrings` | the German texts; the English ones are in the code |
 | `TestScreen.swift`, `HomeView.swift`, `ResultView.swift`, `AboutView.swift` | screens, brightness, lists and charts |
 | `ResultStore.swift` | `Documents/results.csv` on the phone |
 | `SendResults.swift` | the optional mail to the developer, the random app ID |
@@ -125,4 +128,5 @@ invented observer do the test. `check/Check.kt` checks the light, the result, an
 | `TestResult.kt` | one test, and the format of `results.csv` |
 | `FlickerView.kt` | draws the dot (OpenGL), checks when each picture really appeared |
 | `MainActivity.kt`, `Pages.kt` | screens, brightness, lists and charts |
+| `res/values/strings.xml`, `res/values-de/strings.xml` | the English and the German texts |
 | `ResultStore.kt` | the file on the phone, the share button, the optional mail to the developer |

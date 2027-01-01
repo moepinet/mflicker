@@ -1,0 +1,1072 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ Hz above your usual value" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Hz über deinem üblichen Wert"
+          }
+        }
+      }
+    },
+    "%@ Hz below your usual value" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Hz unter deinem üblichen Wert"
+          }
+        }
+      }
+    },
+    "%lld flickers, a bit more than a minute. Always use the same screen, the same room light, and about 40 cm of distance. Turn off Night Shift, True Tone, and Auto-Brightness." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Punkt flimmert %lld-mal, das dauert etwas mehr als eine Minute. Nimm immer denselben Bildschirm, dasselbe Raumlicht und etwa 40 cm Abstand. Schalte Night Shift, True Tone und die Auto-Helligkeit aus."
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld von %lld"
+          }
+        }
+      }
+    },
+    "**After that:** once a day, or at least once a week, best at about the same time of day." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Danach:** einmal am Tag oder mindestens einmal pro Woche, am besten etwa zur gleichen Tageszeit."
+          }
+        }
+      }
+    },
+    "**First week:** once a day, on days when you feel as usual. After %lld reliable tests, the app knows your usual value." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**In der ersten Woche:** einmal am Tag, an Tagen, an denen du dich wie gewohnt fühlst. Nach %lld verlässlichen Tests kennt die App deinen üblichen Wert."
+          }
+        }
+      }
+    },
+    "**Tap anywhere as soon as you see it flicker.**" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Tippe irgendwohin, sobald du ihn flimmern siehst.**"
+          }
+        }
+      }
+    },
+    "2 to 3 Hz below" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 bis 3 Hz darunter"
+          }
+        }
+      }
+    },
+    "3 to 4 Hz below" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3 bis 4 Hz darunter"
+          }
+        }
+      }
+    },
+    "4 Hz or more below" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4 Hz oder mehr darunter"
+          }
+        }
+      }
+    },
+    "A light that flickers fast enough looks steady. The frequency at which this happens is called the critical flicker frequency. It differs from person to person, and for one person it changes a little from day to day, for example when they are tired." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Licht, das schnell genug flimmert, sieht ruhig aus. Die Frequenz, ab der das so ist, heißt kritische Flimmerfrequenz. Sie ist von Mensch zu Mensch verschieden und ändert sich auch bei dir von Tag zu Tag ein wenig, zum Beispiel wenn du müde bist."
+          }
+        }
+      }
+    },
+    "A rough comparison with your own earlier tests, not a diagnosis." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein grober Vergleich mit deinen eigenen früheren Tests, keine Diagnose."
+          }
+        }
+      }
+    },
+    "About and privacy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über die App und Datenschutz"
+          }
+        }
+      }
+    },
+    "About mFlicker" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über mFlicker"
+          }
+        }
+      }
+    },
+    "After %lld reliable tests, the app compares each new value with your usual one: the value that a quarter of your reliable tests of the last 90 days exceed." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach %lld verlässlichen Tests vergleicht die App jeden neuen Wert mit deinem üblichen. Das ist der Wert, den ein Viertel deiner verlässlichen Tests der letzten 90 Tage übertrifft."
+          }
+        }
+      }
+    },
+    "AirDrop and other ways to share. The mail to the developer is optional, and you send it yourself." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirDrop und andere Wege zum Teilen. Die Mail an den Entwickler ist freiwillig, und du schickst sie selbst ab."
+          }
+        }
+      }
+    },
+    "All %lld flickers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle %lld Durchgänge"
+          }
+        }
+      }
+    },
+    "All tests" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Tests"
+          }
+        }
+      }
+    },
+    "Always use the same phone, the same room light, and about 40 cm of distance. Turn off Night Shift, True Tone, and Auto-Brightness." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimm immer dasselbe Handy, dasselbe Raumlicht und etwa 40 cm Abstand. Schalte Night Shift, True Tone und die Auto-Helligkeit aus."
+          }
+        }
+      }
+    },
+    "Answer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort"
+          }
+        }
+      }
+    },
+    "App ID: %@\nmFlicker %@, %@, iOS %@\n\nThe attached file mflicker-%@.csv has one line per test: date and time, value in Hz, uncertainty, reaction time, taps without flicker, clear flickers missed, repeated flickers, and the frequency of every flicker with y (seen) or n (not seen).\n\nI agree that the developer uses it to check and improve the test.\n" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-ID: %@\nmFlicker %@, %@, iOS %@\n\nDie angehängte Datei mflicker-%@.csv hat eine Zeile je Test: Datum und Uhrzeit, Wert in Hz, Unsicherheit, Reaktionszeit, Tippen ohne Flimmern, übersehenes deutliches Flimmern, wiederholte Durchgänge und die Frequenz jedes Durchgangs mit y (gesehen) oder n (nicht gesehen).\n\nIch bin einverstanden, dass der Entwickler sie nutzt, um den Test zu prüfen und zu verbessern.\n"
+          }
+        }
+      }
+    },
+    "Before you start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bevor du anfängst"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Clear flickers missed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deutliches Flimmern übersehen"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Colors" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farben"
+          }
+        }
+      }
+    },
+    "Compare only your own values from the same phone. The numbers are not comparable with those of other people or of devices in a clinic." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergleiche nur deine eigenen Werte vom selben Handy. Mit Werten anderer Menschen oder von Geräten in einer Klinik sind sie nicht vergleichbar."
+          }
+        }
+      }
+    },
+    "Course" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        }
+      }
+    },
+    "Developer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entwickler"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
+    },
+    "Flicker" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durchgang"
+          }
+        }
+      }
+    },
+    "Flickering light can trigger seizures in people who are sensitive to it. Do not use the app if this could apply to you, and stop if anything feels odd." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flimmerndes Licht kann bei empfindlichen Menschen Krampfanfälle auslösen. Nutze die App nicht, wenn das auf dich zutreffen könnte, und brich ab, wenn sich etwas komisch anfühlt."
+          }
+        }
+      }
+    },
+    "Flickering light can trigger seizures in people who are sensitive to it. Stop if anything feels odd." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flimmerndes Licht kann bei empfindlichen Menschen Krampfanfälle auslösen. Brich ab, wenn sich etwas komisch anfühlt."
+          }
+        }
+      }
+    },
+    "Get ready" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorbereitung"
+          }
+        }
+      }
+    },
+    "Handed over to Mail. Thank you!" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An Mail übergeben. Danke!"
+          }
+        }
+      }
+    },
+    "Hold the phone about 40 cm away. That is about the length of your forearm and hand." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte das Handy etwa 40 cm weit weg. Das ist ungefähr die Länge von Unterarm und Hand."
+          }
+        }
+      }
+    },
+    "How often" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie oft"
+          }
+        }
+      }
+    },
+    "How to get useful values" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So bekommst du brauchbare Werte"
+          }
+        }
+      }
+    },
+    "Hz" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hz"
+          }
+        }
+      }
+    },
+    "I agree, open the mail" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einverstanden, Mail öffnen"
+          }
+        }
+      }
+    },
+    "I have read this" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ich habe das gelesen"
+          }
+        }
+      }
+    },
+    "If a test was not reliable, repeat it once in a quiet moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "War ein Test nicht verlässlich, wiederhole ihn einmal in einem ruhigen Moment."
+          }
+        }
+      }
+    },
+    "If you see no flicker, do nothing. That is normal: some flickers are too fast for everyone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siehst du kein Flimmern, dann tu nichts. Das ist normal: Manches Flimmern ist für jeden zu schnell."
+          }
+        }
+      }
+    },
+    "Instructions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anleitung"
+          }
+        }
+      }
+    },
+    "Look at the red dot. It is steady at first." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schau auf den roten Punkt. Er leuchtet zuerst ruhig."
+          }
+        }
+      }
+    },
+    "Look at the red dot. It is steady at first. **Tap anywhere as soon as you see it flicker.** If you see no flicker, do nothing." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schau auf den roten Punkt. Er leuchtet zuerst ruhig. **Tippe irgendwohin, sobald du ihn flimmern siehst.** Siehst du kein Flimmern, dann tu nichts."
+          }
+        }
+      }
+    },
+    "More than one test a day is fine. Take a break in between, because tired eyes change the value." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehrere Tests am Tag sind in Ordnung. Mach dazwischen eine Pause, denn müde Augen verändern den Wert."
+          }
+        }
+      }
+    },
+    "No comparison yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch kein Vergleich"
+          }
+        }
+      }
+    },
+    "No mail account is set up in the Mail app. You can use the share button on the first page instead." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der App Mail ist kein Konto eingerichtet. Du kannst stattdessen den Teilen-Knopf auf der ersten Seite nehmen."
+          }
+        }
+      }
+    },
+    "No value: even slow flicker was missed. Check the brightness and try once more." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Wert: Auch langsames Flimmern wurde übersehen. Prüfe die Helligkeit und versuch es noch einmal."
+          }
+        }
+      }
+    },
+    "No value: flicker was seen at every speed. Tap only when you are sure, and try once more." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Wert: Flimmern wurde bei jeder Geschwindigkeit gesehen. Tippe nur, wenn du sicher bist, und versuch es noch einmal."
+          }
+        }
+      }
+    },
+    "Not reliable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verlässlich"
+          }
+        }
+      }
+    },
+    "Not seen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gesehen"
+          }
+        }
+      }
+    },
+    "One low value alone says little. Being tired is enough to lower it. Repeat the test later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein einzelner niedriger Wert sagt wenig. Schon Müdigkeit senkt ihn. Wiederhole den Test später."
+          }
+        }
+      }
+    },
+    "Optional" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freiwillig"
+          }
+        }
+      }
+    },
+    "Phone and app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handy und App"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datenschutz"
+          }
+        }
+      }
+    },
+    "Random app ID" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zufällige App-ID"
+          }
+        }
+      }
+    },
+    "Reaction time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reaktionszeit"
+          }
+        }
+      }
+    },
+    "Seen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesehen"
+          }
+        }
+      }
+    },
+    "Send Results" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ergebnisse senden"
+          }
+        }
+      }
+    },
+    "Send results to the developer …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ergebnisse an den Entwickler senden …"
+          }
+        }
+      }
+    },
+    "Share all results …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Ergebnisse teilen …"
+          }
+        }
+      }
+    },
+    "Sit down in a quiet place, always with about the same light in the room. Wear your glasses if you need them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setz dich an einen ruhigen Platz, immer mit etwa dem gleichen Licht im Raum. Setz deine Brille auf, wenn du eine brauchst."
+          }
+        }
+      }
+    },
+    "Start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starten"
+          }
+        }
+      }
+    },
+    "Stephan Günther, the developer (%@). He uses the results only to check and improve the test. He does not pass them on, and he deletes them if you ask him by mail." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stephan Günther, der Entwickler (%@). Er nutzt die Ergebnisse nur, um den Test zu prüfen und zu verbessern. Er gibt sie nicht weiter und löscht sie, wenn du ihn per Mail darum bittest."
+          }
+        }
+      }
+    },
+    "Swipe a test to the left to delete it. If you delete the app, all results are deleted as well." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wische einen Test nach links, um ihn zu löschen. Löschst du die App, werden auch alle Ergebnisse gelöscht."
+          }
+        }
+      }
+    },
+    "Taps without flicker" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen ohne Flimmern"
+          }
+        }
+      }
+    },
+    "Test %lld of %lld. The app first learns what is usual for you. Best do these tests on days when you feel well." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test %lld von %lld. Die App lernt zuerst, was bei dir üblich ist. Mach diese Tests am besten an Tagen, an denen es dir gut geht."
+          }
+        }
+      }
+    },
+    "The answers do not fit together. Repeat the test once in a quiet moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Antworten passen nicht zusammen. Wiederhole den Test einmal in einem ruhigen Moment."
+          }
+        }
+      }
+    },
+    "The app works the same if you never do this. Nothing is sent until you tap Send in the mail yourself, and only this one mail is sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App funktioniert genauso, wenn du das nie machst. Gesendet wird erst, wenn du in der Mail selbst auf Senden tippst, und nur diese eine Mail."
+          }
+        }
+      }
+    },
+    "The color shows how far you are below your usual value: green is close to it, red is far below." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Farbe zeigt, wie weit du unter deinem üblichen Wert liegst: Grün ist nah dran, Rot ist weit darunter."
+          }
+        }
+      }
+    },
+    "The display misses too many pictures. Close other apps, let the phone cool down, and try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Bildschirm lässt zu viele Bilder aus. Schließ andere Apps, lass das Handy abkühlen und versuch es noch einmal."
+          }
+        }
+      }
+    },
+    "The graphics of this device could not be started." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Grafik dieses Geräts ließ sich nicht starten."
+          }
+        }
+      }
+    },
+    "The line is your value: you see slower flicker below it and no flicker above it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Linie ist dein Wert: Darunter siehst du das langsamere Flimmern, darüber siehst du keines mehr."
+          }
+        }
+      }
+    },
+    "The mail contains" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das steht in der Mail"
+          }
+        }
+      }
+    },
+    "The result is a frequency in Hz. Above it, flickering light looks steady to you. Compare it only with your own values from this phone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Ergebnis ist eine Frequenz in Hz. Darüber sieht flimmerndes Licht für dich ruhig aus. Vergleiche es nur mit deinen eigenen Werten von diesem Handy."
+          }
+        }
+      }
+    },
+    "The test" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Test"
+          }
+        }
+      }
+    },
+    "There are %lld flickers. It takes a bit more than a minute." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt %lld Durchgänge. Das dauert etwas mehr als eine Minute."
+          }
+        }
+      }
+    },
+    "There is no account, no advertising, no analytics, and no tracking. The app never connects to the internet and sends nothing by itself." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt kein Konto, keine Werbung, keine Auswertung deiner Nutzung und kein Tracking. Die App verbindet sich nie mit dem Internet und sendet nichts von selbst."
+          }
+        }
+      }
+    },
+    "These are practical suggestions, not medical advice." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das sind praktische Vorschläge, kein ärztlicher Rat."
+          }
+        }
+      }
+    },
+    "These limits are reasoned guesses, not taken from a study." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Grenzen sind begründete Schätzungen und stammen nicht aus einer Studie."
+          }
+        }
+      }
+    },
+    "This display runs at %lld Hz instead of 120 Hz. Turn off Low Power Mode, and turn off Limit Frame Rate under Accessibility > Motion." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Bildschirm läuft mit %lld Hz statt mit 120 Hz. Schalte den Stromsparmodus aus und unter Bedienungshilfen > Bewegung auch „Bildrate begrenzen“."
+          }
+        }
+      }
+    },
+    "Too many taps while the dot was steady. Tap only when you see it flicker." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu oft getippt, während der Punkt ruhig war. Tippe nur, wenn du ihn flimmern siehst."
+          }
+        }
+      }
+    },
+    "Turn off Low Power Mode, Night Shift, True Tone, and Auto-Brightness. The app sets the brightness itself." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte Stromsparmodus, Night Shift, True Tone und Auto-Helligkeit aus. Die Helligkeit stellt die App selbst ein."
+          }
+        }
+      }
+    },
+    "Value" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wert"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version"
+          }
+        }
+      }
+    },
+    "Warning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warnung"
+          }
+        }
+      }
+    },
+    "Welcome to mFlicker" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Willkommen bei mFlicker"
+          }
+        }
+      }
+    },
+    "What it measures" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was die App misst"
+          }
+        }
+      }
+    },
+    "What the result means" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was das Ergebnis bedeutet"
+          }
+        }
+      }
+    },
+    "Who gets it, and what for" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wer sie bekommt und wofür"
+          }
+        }
+      }
+    },
+    "Your results are stored only on this phone, in the file results.csv. You find it in the Files app under On My iPhone › mFlicker. It is also part of your own iPhone backup, if you make one. It goes to someone else only if you send it yourself: with the share button to whoever you choose, or as a mail to the developer. The mail is optional, and the app shows before what is in it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Ergebnisse liegen nur auf diesem Handy, in der Datei results.csv. Du findest sie in der App Dateien unter Auf meinem iPhone › mFlicker. Wenn du dein iPhone sicherst, ist sie auch Teil deines eigenen Backups. An andere geht sie nur, wenn du sie selbst verschickst: mit dem Teilen-Knopf an wen du willst oder als Mail an den Entwickler. Die Mail ist freiwillig, und die App zeigt vorher, was darin steht."
+          }
+        }
+      }
+    },
+    "Your usual value is %@ Hz." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein üblicher Wert ist %@ Hz."
+          }
+        }
+      }
+    },
+    "all %lld tests with date, time, value, and answers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alle %lld Tests mit Datum, Uhrzeit, Wert und Antworten"
+          }
+        }
+      }
+    },
+    "less than 2 Hz below your usual value" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "weniger als 2 Hz unter deinem üblichen Wert"
+          }
+        }
+      }
+    },
+    "mFlicker" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mFlicker"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mFlicker"
+          }
+        }
+      }
+    },
+    "mFlicker collects no data on its own." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mFlicker sammelt von sich aus keine Daten."
+          }
+        }
+      }
+    },
+    "mFlicker finds this frequency for you: a red dot starts to flicker at a random moment, and you tap when you see it. After %lld flickers you get a value in Hz." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mFlicker findet diese Frequenz für dich: Ein roter Punkt fängt in einem zufälligen Moment an zu flimmern, und du tippst, sobald du es siehst. Nach %lld Durchgängen bekommst du einen Wert in Hz."
+          }
+        }
+      }
+    },
+    "mFlicker is not a medical device. If you feel unwell, get medical help, whatever the app shows." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mFlicker ist kein Medizinprodukt. Wenn es dir schlecht geht, hol dir ärztliche Hilfe, egal was die App anzeigt."
+          }
+        }
+      }
+    },
+    "mFlicker is not a medical device. It does not diagnose anything, and it does not replace a doctor." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mFlicker ist kein Medizinprodukt. Die App stellt keine Diagnose und ersetzt keinen Arzt."
+          }
+        }
+      }
+    },
+    "no comparison yet, or not reliable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "noch kein Vergleich oder nicht verlässlich"
+          }
+        }
+      }
+    },
+    "your mail address, because you are the sender" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "deine Mailadresse, weil du der Absender bist"
+          }
+        }
+      }
+    },
+    "your test with date, time, value, and answers" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dein Test mit Datum, Uhrzeit, Wert und Antworten"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

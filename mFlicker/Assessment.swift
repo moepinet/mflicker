@@ -22,19 +22,19 @@ struct Assessment: Equatable {
             level = .none
             difference = nil
             if result.isReliable {
-                title = "No comparison yet"
-                text = "Test \(known.count + 1) of \(Self.resultsNeeded). The app first learns what is usual for you. Best do these tests on days when you feel well."
+                title = String(localized: "No comparison yet")
+                text = String(localized: "Test \(known.count + 1) of \(Self.resultsNeeded). The app first learns what is usual for you. Best do these tests on days when you feel well.")
             } else {
-                title = "Not reliable"
-                text = "The answers do not fit together. Repeat the test once in a quiet moment."
+                title = String(localized: "Not reliable")
+                text = String(localized: "The answers do not fit together. Repeat the test once in a quiet moment.")
             }
             return
         }
         let usual = Self.usualValue(of: known), d = result.threshold - usual
         level = d <= -Self.redFrom ? .red : d <= -Self.orangeFrom ? .orange : d <= -Self.yellowFrom ? .yellow : .green
         difference = d
-        title = String(format: "%.1f Hz ", abs(d)) + (d < 0 ? "below" : "above") + " your usual value"
-        text = String(format: "Your usual value is %.1f Hz.", usual)
+        title = d < 0 ? String(localized: "\(abs(d).oneDecimal) Hz below your usual value") : String(localized: "\(d.oneDecimal) Hz above your usual value")
+        text = String(localized: "Your usual value is \(usual.oneDecimal) Hz.")
     }
 
     /// The value that a quarter of the tests exceed. Bad days pull it down much less than the mean.
@@ -44,4 +44,9 @@ struct Assessment: Equatable {
         let i = Int(position), rest = position - Double(i)
         return i + 1 < sorted.count ? sorted[i] * (1 - rest) + sorted[i + 1] * rest : sorted[i]
     }
+}
+
+extension Double {
+    /// For the screen, with the decimal sign of the phone: 45.2 or 45,2. The file results.csv always has a point.
+    var oneDecimal: String { formatted(.number.precision(.fractionLength(1))) }
 }
