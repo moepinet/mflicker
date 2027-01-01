@@ -42,6 +42,11 @@ One test has 14 flickers and takes a bit more than a minute. The dot is steady. 
 be guessed) it flickers for 1.8 s. A tap anywhere means "seen". After each answer the app estimates the threshold and
 shows the next flicker right there. Every fourth flicker is 6 Hz slower and should be easy to see.
 
+At the first start, the app shows instructions: how to hold the phone, what to do, how often to test, and what the colors
+mean. It suggests one test a day in the first week, and after that one a day or at least one a week. A study with a home
+device used a similar rhythm: at least five tests a week for two weeks, then at least one a week
+([Vutien et al. 2026](https://pubmed.ncbi.nlm.nih.gov/42893252/)). The button "Instructions" opens the page again.
+
 At the end you see the value with its uncertainty, the reaction time, and every single flicker. With invented observers the
 result scatters by 0.4 to 0.9 Hz around the true value (`check/main.swift`). Tests with real people have not been done yet.
 
@@ -93,6 +98,7 @@ Check of the light and of the result, without a phone:
 | `Assessment.swift` | compares with earlier tests, chooses the color |
 | `TestSession.swift` | order of the runs, taps, invalid runs |
 | `FlickerView.swift` | draws the dot (Metal), checks the display timing |
+| `GuideView.swift` | the instructions, shown at the first start |
 | `TestScreen.swift`, `HomeView.swift`, `ResultView.swift`, `AboutView.swift` | screens, brightness, lists and charts |
 | `ResultStore.swift` | `Documents/results.csv` on the phone |
 | `SendResults.swift` | the optional mail to the developer, the random app ID |

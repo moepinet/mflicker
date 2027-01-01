@@ -79,6 +79,7 @@ fun HomePage(store: ResultStore, message: String?, onStart: () -> Unit, onShare:
         Note("${Estimator.RUNS_PER_TEST} flickers, a bit more than a minute. Always use the same screen, the same room light, and about 40 cm of distance. Turn off Night Light, adaptive color, and adaptive brightness.")
         Note("Flickering light can trigger seizures in people who are sensitive to it. Stop if anything feels odd.")
         Button(onStart, Modifier.fillMaxWidth()) { Text("Start", fontWeight = FontWeight.SemiBold) }
+        TextButton({ open(Page.Guide) }) { Text("Instructions") }
     }
     message?.let { Block { Text(it, color = Assessment.Level.ORANGE.color) } }
     if (store.results.size >= 2) Block("Course") { Course(store) }
@@ -100,6 +101,39 @@ fun HomePage(store: ResultStore, message: String?, onStart: () -> Unit, onShare:
             Note("The mail to the developer is optional, and you send it yourself.")
         }
     }
+}
+
+/** What to do, how often, and what the colors mean. Shown at the first start, and again with the button on the first page. */
+@Composable
+fun GuidePage(isFirstStart: Boolean, onDone: () -> Unit) = Page(if (isFirstStart) "Welcome to mFlicker" else "Instructions", {}) {
+    Block("Before you start") {
+        Text("Flickering light can trigger seizures in people who are sensitive to it. Do not use the app if this could apply to you, and stop if anything feels odd.", color = Assessment.Level.ORANGE.color)
+    }
+    Block("Get ready") {
+        Text("Sit down in a quiet place, always with about the same light in the room. Wear your glasses if you need them.")
+        Text("Hold the phone about 40 cm away. That is about the length of your forearm and hand.")
+        Text("Turn off Battery Saver, Night Light, adaptive color, and adaptive brightness. The app sets the brightness itself.")
+    }
+    Block("The test") {
+        Text("Look at the red dot. It is steady at first.")
+        Text("Tap anywhere as soon as you see it flicker.", fontWeight = FontWeight.Bold)
+        Text("If you see no flicker, do nothing. That is normal: some flickers are too fast for everyone.")
+        Text("There are ${Estimator.RUNS_PER_TEST} flickers. It takes a bit more than a minute.")
+    }
+    Block("How often") {
+        Step("First week:", "once a day, on days when you feel as usual. After ${Assessment.RESULTS_NEEDED} reliable tests, the app knows your usual value.")
+        Step("After that:", "once a day, or at least once a week, best at about the same time of day.")
+        Text("More than one test a day is fine. Take a break in between, because tired eyes change the value.")
+        Text("If a test was not reliable, repeat it once in a quiet moment.")
+        Note("These are practical suggestions, not medical advice.")
+    }
+    Block("What the result means") {
+        Text("The result is a frequency in Hz. Above it, flickering light looks steady to you. Compare it only with your own values from this phone.")
+        Text("The color shows how far you are below your usual value: green is close to it, red is far below.")
+        Text("One low value alone says little. Being tired is enough to lower it. Repeat the test later.")
+    }
+    Block { Text("mFlicker is not a medical device. If you feel unwell, get medical help, whatever the app shows.") }
+    Button(onDone, Modifier.fillMaxWidth()) { Text(if (isFirstStart) "I have read this" else "Done", fontWeight = FontWeight.SemiBold) }
 }
 
 /** Overview of one test: the rough assessment, the value, and every single flicker. */
@@ -204,6 +238,9 @@ private fun Block(title: String? = null, content: @Composable ColumnScope.() -> 
         Column(Modifier.padding(16.dp), Arrangement.spacedBy(10.dp), content = content)
     }
 }
+
+@Composable
+private fun Step(start: String, text: String) = Text(buildAnnotatedString { withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(start) }; append(" $text") })
 
 @Composable
 private fun Note(text: String) = Text(text, color = quiet, style = MaterialTheme.typography.bodySmall)

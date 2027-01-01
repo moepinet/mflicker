@@ -6,6 +6,8 @@ struct HomeView: View {
     @State private var isTesting = false
     @State private var showsAbout = false
     @State private var showsSending = false
+    @State private var showsGuide = false
+    @AppStorage("guideWasRead") private var guideWasRead = false
     @State private var message: String?
     @State private var path: [Date] = []
 
@@ -29,6 +31,7 @@ struct HomeView: View {
                     }
                     .buttonStyle(.borderedProminent).tint(.red)
                     .listRowSeparator(.hidden)
+                    Button("Instructions", systemImage: "questionmark.circle") { showsGuide = true }
                 }
                 if let message {
                     Section { Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
@@ -59,6 +62,7 @@ struct HomeView: View {
                 }
             }
             .sheet(isPresented: $showsAbout) { AboutView() }
+            .sheet(isPresented: $showsGuide) { GuideView(isFirstStart: !guideWasRead) { guideWasRead = true; showsGuide = false } }
             .sheet(isPresented: $showsSending) { SendResultsView(file: store.file, count: store.results.count) }
             .navigationDestination(for: Date.self) { id in
                 if let result = store.results.first(where: { $0.id == id }) {
@@ -76,7 +80,7 @@ struct HomeView: View {
                 }
             }
         }
-        .onAppear { if UserDefaults.standard.bool(forKey: "autostart") { isTesting = true } }
+        .onAppear { if UserDefaults.standard.bool(forKey: "autostart") { isTesting = true } else if !guideWasRead { showsGuide = true } }
     }
 
     private func assessment(of result: TestResult) -> Assessment {

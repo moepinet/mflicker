@@ -37,6 +37,7 @@ sealed interface Page {
     data object Home : Page
     data object Test : Page
     data object About : Page
+    data object Guide : Page
     data object Send : Page
     data class Result(val result: TestResult) : Page
 }
@@ -52,12 +53,16 @@ class MainActivity : ComponentActivity() {
         val mail = Mail(this)
         // "--ef robot 39 --ez autostart true" lets an invented observer with a threshold of 39 Hz do the test.
         val robot = intent.getFloatExtra("robot", 0f).takeIf { it > 0 }?.toDouble()
+        val settings = getSharedPreferences("app", MODE_PRIVATE)
+        var guideWasRead by mutableStateOf(settings.getBoolean("guideWasRead", false))
         if (savedInstanceState == null && intent.getBooleanExtra("autostart", false)) page = Page.Test
+        else if (!guideWasRead) page = Page.Guide
         setContent {
             MaterialTheme(darkColorScheme(primary = Color(0xFFFF453A), onPrimary = Color.White, background = Color.Black, surface = Color.Black, surfaceContainer = Color(0xFF1C1C1E))) {
                 Surface(Modifier.fillMaxSize()) {
                     var message by remember { mutableStateOf<String?>(null) }
-                    BackHandler(page != Page.Home) { page = Page.Home }
+                    // At the first start, the instructions close only with their button, so that nobody misses the warning.
+                    BackHandler(page != Page.Home && (page != Page.Guide || guideWasRead)) { page = Page.Home }
                     val share = { startActivity(Intent.createChooser(Mail.sending(store.copyToShare("results.csv")), null)) }
                     when (val p = page) {
                         Page.Home -> HomePage(store, message, { message = null; page = Page.Test }, share) { page = it }
@@ -69,6 +74,11 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                         Page.About -> AboutPage(mail) { page = Page.Home }
+                        Page.Guide -> GuidePage(!guideWasRead) {
+                            settings.edit().putBoolean("guideWasRead", true).apply()
+                            guideWasRead = true
+                            page = Page.Home
+                        }
                         Page.Send -> SendPage(store, mail) { page = Page.Home }
                         is Page.Result -> ResultPage(p.result, store.assessment(p.result), share, { store.delete(p.result); page = Page.Home }) { page = Page.Home }
                     }
