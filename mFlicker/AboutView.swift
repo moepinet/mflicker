@@ -5,6 +5,8 @@ struct AboutView: View {
     @EnvironmentObject private var store: ResultStore
     @Environment(\.dismiss) private var dismiss
     @State private var asksRestart = false
+    @State private var checksLight = false
+    @State private var lightCheckEnd: String?
 
     var body: some View {
         NavigationStack {
@@ -41,6 +43,11 @@ struct AboutView: View {
                     Text("Your results are stored only on this phone, in the file results.csv. You find it in the Files app under On My iPhone › mFlicker. It is also part of your own iPhone backup, if you make one. It goes to someone else only if you send it yourself: with the share button to whoever you choose, or as a mail to the developer. The mail is optional, and the app shows before what is in it.")
                     Text("Swipe a test to the left to delete it. If you delete the app, all results are deleted as well.")
                 }
+                Section("Light of the display") {
+                    Text("For developers: the dot shows steps of brightness and then flickers at \(LightCheck.frequencies.count) fixed frequencies, for about \(Int(LightCheck.length.rounded())) seconds. Film it with the slow motion of another phone, in a dark room and with locked exposure. Tap to stop. This is not a test.")
+                    Button("Start light check") { checksLight = true }
+                    if let lightCheckEnd { Text(lightCheckEnd).font(.footnote).foregroundStyle(.secondary) }
+                }
                 Section {
                     LabeledContent("Version", value: Mail.version)
                     LabeledContent("Developer", value: "Stephan Günther")
@@ -51,6 +58,12 @@ struct AboutView: View {
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("This makes sense after a change of phone, for example. Only tests from now on count for the comparison. Your earlier results stay as they are. This cannot be undone.")
+            }
+            .fullScreenCover(isPresented: $checksLight) {
+                TestScreen(isLightCheck: true, usual: nil, robot: nil) { outcome in
+                    checksLight = false
+                    if case .failed(let text) = outcome { lightCheckEnd = text }
+                }
             }
             .navigationTitle("About mFlicker")
             .navigationBarTitleDisplayMode(.inline)

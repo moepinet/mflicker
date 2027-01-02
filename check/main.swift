@@ -1,5 +1,5 @@
 // Checks the two calculations of the app without a phone:
-//   cd ../mFlicker && swiftc -O Stimulus.swift Estimator.swift TestResult.swift Assessment.swift ../check/main.swift -o /tmp/check && /tmp/check
+//   cd ../mFlicker && swiftc -O Stimulus.swift Estimator.swift TestResult.swift Assessment.swift LightCheck.swift ../check/main.swift -o /tmp/check && /tmp/check
 import Foundation
 
 /// Amplitude of the light at `f` Hz, relative to the mean, for pictures that stand still for 1/120 s.
@@ -93,6 +93,14 @@ precondition(Assessment.soFar(Array(example.prefix(14)), restart: at(8, 12, 0).d
 let colors = Assessment.all(example)   // colors only for days 6 to 8, with at least 5 days before them
 precondition(example.enumerated().allSatisfy { (colors[$1.id]!.level != .none) == (9...13).contains($0) })
 print("\nFixed example: as expected")
+
+// The sequence for the camera. check/light.py has the same steps and frequencies.
+precondition(LightCheck.length == 35 && LightCheck.level(time: -0.1) == nil && LightCheck.level(time: 35) == nil)
+precondition(LightCheck.level(time: 0.2) == 1 && LightCheck.level(time: 0.7) == 0 && LightCheck.level(time: 3.2) == 0.5 && LightCheck.level(time: 6.7) == 0.5)
+precondition(LightCheck.level(time: 7.01)! == Stimulus.level(time: 7.01 - 7, frequency: 25, strength: 1) && LightCheck.level(time: 34.7) == 0.5)
+let sequence = (0..<4200).map { LightCheck.level(time: Double($0) / 120)! }
+precondition(sequence.allSatisfy { (0...1).contains($0) })
+print("Light check: as expected, 35 s, brightness always between 0 and 1")
 
 print("\nA bad phase: 20 days at 40 Hz, then 30 days at 36 Hz with one test each (1000 each)")
 var lasts = 0.0, seen = 0.0

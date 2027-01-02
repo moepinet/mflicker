@@ -711,6 +711,16 @@
         }
       }
     },
+    "Start light check" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lichtmessung starten"
+          }
+        }
+      }
+    },
     "Stephan Günther, the developer (%@). He uses the results only to check and improve the test. He does not pass them on, and he deletes them if you ask him by mail." : {
       "localizations" : {
         "de" : {
@@ -1071,12 +1081,52 @@
         }
       }
     },
+    "For developers: the dot shows steps of brightness and then flickers at %lld fixed frequencies, for about %lld seconds. Film it with the slow motion of another phone, in a dark room and with locked exposure. Tap to stop. This is not a test." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Entwickler: Der Punkt zeigt erst Helligkeitsstufen und flimmert dann mit %lld festen Frequenzen, zusammen etwa %lld Sekunden. Filme ihn mit der Zeitlupe eines anderen Handys, in einem dunklen Raum und mit fester Belichtung. Tippen bricht ab. Das ist kein Test."
+          }
+        }
+      }
+    },
     "less than 2 Hz below your usual value" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "weniger als 2 Hz unter deinem üblichen Wert"
+          }
+        }
+      }
+    },
+    "Light check finished. Pictures missed by the display: %lld." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lichtmessung fertig. Vom Display ausgelassene Bilder: %lld."
+          }
+        }
+      }
+    },
+    "Light check stopped." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lichtmessung abgebrochen."
+          }
+        }
+      }
+    },
+    "Light of the display" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licht des Displays"
           }
         }
       }

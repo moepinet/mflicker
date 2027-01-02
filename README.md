@@ -4,9 +4,16 @@ An app for iPhone and Android that measures the critical flicker frequency: the 
 light looks steady. It needs no extra hardware, only a phone with a 120 Hz display. It is made for comparing one person's own
 values over many days.
 
+<p>
+<img src="docs/home.png" width="270" alt="First page with the usual value, the course of all tests, and the list">
+<img src="docs/result.png" width="270" alt="Result of one test: value in Hz, uncertainty, and every single flicker">
+</p>
+
+(The values in the pictures are invented.)
+
 | | Needs | How to get it |
 |---|---|---|
-| iPhone | 120 Hz display (ProMotion) | build it with Xcode, see below; not in the App Store yet |
+| iPhone, iPad | iOS or iPadOS 18, 120 Hz display (ProMotion) | build it with Xcode, see below; not in the App Store yet |
 | Android | Android 15 or later, 120 Hz display | [test version as an APK file](https://github.com/moepinet/mflicker/releases); not in Google Play yet |
 
 **The Android version is new.** It has run in the emulator only, not on a real phone yet. If you try it, please write to
@@ -82,6 +89,16 @@ below 60 Hz, not only the divisors of 120. The flicker fades in and out, because
 itself. If the display misses a picture during a flicker, the run is repeated. If the display does not run at 120 Hz, the
 test stops with a message.
 
+What light really comes out can be measured with a second phone that films 240 pictures per second in slow motion. "Start light
+check" under "About" (iPhone and iPad) shows eleven steps of brightness and then eight fixed frequencies, 35 s in all. Film it
+in a dark room from a tripod, with locked and short exposure, and read the original file:
+
+    python3 check/light.py film.mov
+
+The script compares the frequency, the strength, and the mirror image at 120 Hz minus the frequency with the wanted values. So
+far it has only been checked with invented films. A camera cannot see whether the display switches its light much faster than
+that, as many OLED displays do; this needs a light sensor.
+
 ## Results as a file
 
 The share button sends `results.csv` with all tests, for example by AirDrop. Every line starts with date and time (local
@@ -92,18 +109,19 @@ with the file and a random app ID. Only the user can send this mail.
 
 ## Build for iPhone
 
-Open `mFlicker.xcodeproj` in Xcode, choose your team, and run it on an iPhone. The simulator shows the app, but its timing
+Open `mFlicker.xcodeproj` in Xcode, choose your team, and run it on an iPhone or iPad. The simulator shows the app, but its timing
 says nothing about a real display. The launch arguments `-robot 39 -autostart YES` let an invented observer do the test.
 
 Check of the light and of the result, without a phone:
 
-    cd mFlicker && swiftc -O Stimulus.swift Estimator.swift TestResult.swift Assessment.swift ../check/main.swift -o /tmp/check && /tmp/check
+    cd mFlicker && swiftc -O Stimulus.swift Estimator.swift TestResult.swift Assessment.swift LightCheck.swift ../check/main.swift -o /tmp/check && /tmp/check
 
 | File | What it does |
 |---|---|
 | `Stimulus.swift` | brightness of the dot at any time |
 | `Estimator.swift` | picks the next frequency, computes the result |
 | `Assessment.swift` | compares with earlier tests, chooses the color |
+| `LightCheck.swift` | fixed sequence for a camera in front of the display |
 | `TestSession.swift` | order of the runs, taps, invalid runs |
 | `FlickerView.swift` | draws the dot (Metal), checks the display timing |
 | `GuideView.swift` | the instructions, shown at the first start |

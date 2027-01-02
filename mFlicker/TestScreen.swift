@@ -2,6 +2,8 @@ import SwiftUI
 
 /// The black screen with the dot. It sets the brightness and gives it back afterwards.
 struct TestScreen: View {
+    /// Shows the fixed sequence for a camera. Nothing but the dot is on the screen then.
+    var isLightCheck = false
     let usual: Double?
     let robot: Double?
     let onEnd: (TestSession.Outcome?) -> Void
@@ -12,16 +14,18 @@ struct TestScreen: View {
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
-            FlickerView(usual: usual, robot: robot, onProgress: { finished = $0 }, onOutcome: { end($0) }).ignoresSafeArea()
-            Button { end(nil) } label: {
-                Image(systemName: "xmark").foregroundStyle(.gray.opacity(0.5)).padding(20)
+            FlickerView(isLightCheck: isLightCheck, usual: usual, robot: robot, onProgress: { finished = $0 }, onOutcome: { end($0) }).ignoresSafeArea()
+            if !isLightCheck {
+                Button { end(nil) } label: {
+                    Image(systemName: "xmark").foregroundStyle(.gray.opacity(0.5)).padding(20)
+                }
+                .accessibilityLabel("Cancel")
             }
-            .accessibilityLabel("Cancel")
         }
         .overlay(alignment: .bottom) {
             Text("\(finished) of \(Estimator.runsPerTest)")
                 .font(.footnote).monospacedDigit().foregroundStyle(.gray.opacity(0.5)).padding(.bottom, 12)
-                .allowsHitTesting(false)
+                .allowsHitTesting(false).opacity(isLightCheck ? 0 : 1)
         }
         .background(.black)
         .statusBarHidden()

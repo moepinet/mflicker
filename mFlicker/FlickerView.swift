@@ -4,13 +4,15 @@ import QuartzCore
 
 /// Draws the red dot with one new picture every 1/120 s and passes taps to the session.
 struct FlickerView: UIViewRepresentable {
+    /// Shows the fixed sequence for a camera instead of a test.
+    var isLightCheck = false
     let usual: Double?
     let robot: Double?
     let onProgress: (Int) -> Void
     let onOutcome: (TestSession.Outcome) -> Void
 
     func makeUIView(context: Context) -> FlickerUIView {
-        FlickerUIView(usual: usual, robot: robot, onProgress: onProgress, onOutcome: onOutcome)
+        FlickerUIView(isLightCheck: isLightCheck, usual: usual, robot: robot, onProgress: onProgress, onOutcome: onOutcome)
     }
     func updateUIView(_ view: FlickerUIView, context: Context) {}
     static func dismantleUIView(_ view: FlickerUIView, coordinator: ()) { view.stop() }
@@ -21,8 +23,12 @@ final class FlickerUIView: UIView, CAMetalDisplayLinkDelegate {
     private var metalLayer: CAMetalLayer { layer as! CAMetalLayer }
 
     /// Diameter of the dot in points: about 12 mm, which is 1.7 degrees at a distance of 40 cm.
-    private static let diameter = 72.0
+    /// A point is larger on an iPad (132 per inch) than on an iPhone (153 per inch).
+    private static let diameter = UIDevice.current.userInterfaceIdiom == .pad ? 62.0 : 72.0
 
+    private let isLightCheck: Bool
+    private var checkStart: Double?
+    private var checkMisses = 0
     private let usual: Double?
     private let robot: Double?
     private let onProgress: (Int) -> Void
@@ -35,8 +41,9 @@ final class FlickerUIView: UIView, CAMetalDisplayLinkDelegate {
     private var firstIntervals: [Double] = []
     private var paceIsChecked = false
 
-    init(usual: Double?, robot: Double?, onProgress: @escaping (Int) -> Void,
+    init(isLightCheck: Bool, usual: Double?, robot: Double?, onProgress: @escaping (Int) -> Void,
          onOutcome: @escaping (TestSession.Outcome) -> Void) {
+        self.isLightCheck = isLightCheck
         self.usual = usual
         self.robot = robot
         self.onProgress = onProgress
@@ -88,18 +95,20 @@ final class FlickerUIView: UIView, CAMetalDisplayLinkDelegate {
 
     private func start() {
         guard pipeline != nil else { return onOutcome(.failed(String(localized: "The graphics of this device could not be started."))) }
-        session = TestSession(now: CACurrentMediaTime(), usual: usual, robot: robot)
+        if !isLightCheck { session = TestSession(now: CACurrentMediaTime(), usual: usual, robot: robot) }
         session?.onProgress = onProgress
-        session?.onOutcome = { [weak self] outcome in
-            self?.stop()
-            self?.onOutcome(outcome)
-        }
+        session?.onOutcome = { [weak self] in self?.end($0) }
         let link = CAMetalDisplayLink(metalLayer: metalLayer)
         let rate = Float(Stimulus.frameRate)
         link.preferredFrameRateRange = CAFrameRateRange(minimum: rate, maximum: rate, preferred: rate)
         link.delegate = self
         link.add(to: .main, forMode: .common)
         self.link = link
+    }
+
+    private func end(_ outcome: TestSession.Outcome) {
+        stop()
+        onOutcome(outcome)
     }
 
     func stop() {
@@ -109,8 +118,13 @@ final class FlickerUIView: UIView, CAMetalDisplayLinkDelegate {
     }
 
     func metalDisplayLink(_ link: CAMetalDisplayLink, needsUpdate update: CAMetalDisplayLink.Update) {
-        guard let session, let queue, let pipeline, let buffer = queue.makeCommandBuffer() else { return }
-        let level = session.level(at: update.targetPresentationTimestamp)
+        guard let queue, let pipeline, let buffer = queue.makeCommandBuffer() else { return }
+        let time = update.targetPresentationTimestamp
+        // The sequence for the camera starts when the display has shown that it runs at 120 Hz. It is dark before.
+        if let checkStart, time >= checkStart + LightCheck.length {
+            return end(.failed(String(localized: "Light check finished. Pictures missed by the display: \(checkMisses).")))
+        }
+        let level = session?.level(at: time) ?? checkStart.flatMap { LightCheck.level(time: time - $0) } ?? 0
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = update.drawable.texture
         pass.colorAttachments[0].loadAction = .clear
@@ -136,7 +150,7 @@ final class FlickerUIView: UIView, CAMetalDisplayLinkDelegate {
 
     /// Compares the times at which the pictures really appeared.
     private func pictureShown(at time: Double) {
-        guard time > 0, let session else { return }
+        guard time > 0, link != nil else { return }
         defer { lastShown = time }
         guard lastShown > 0 else { return }
         let interval = time - lastShown
@@ -146,17 +160,19 @@ final class FlickerUIView: UIView, CAMetalDisplayLinkDelegate {
             guard firstIntervals.count == 240 else { return }
             paceIsChecked = true
             let median = firstIntervals.suffix(120).sorted()[60]
+            if isLightCheck { checkStart = time + 1 }
             if median > 1.1 / Stimulus.frameRate, robot == nil {
-                stop()
-                onOutcome(.failed(String(localized: "This display runs at \(Int((1 / median).rounded())) Hz instead of 120 Hz. Turn off Low Power Mode, and turn off Limit Frame Rate under Accessibility > Motion.")))
+                end(.failed(String(localized: "This display runs at \(Int((1 / median).rounded())) Hz instead of 120 Hz. Turn off Low Power Mode, and turn off Limit Frame Rate under Accessibility > Motion.")))
             }
         } else if interval > 1.5 / Stimulus.frameRate, robot == nil {
-            session.pictureMissed(at: time)
+            if checkStart.map({ time >= $0 }) ?? false { checkMisses += 1 }
+            session?.pictureMissed(at: time)
         }
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = touches.first else { return }
+        if isLightCheck { end(.failed(String(localized: "Light check stopped."))) }
         session?.tap(at: touch.timestamp)
     }
 }
