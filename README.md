@@ -89,15 +89,16 @@ below 60 Hz, not only the divisors of 120. The flicker fades in and out, because
 itself. If the display misses a picture during a flicker, the run is repeated. If the display does not run at 120 Hz, the
 test stops with a message.
 
-What light really comes out can be measured with a second phone that films 240 pictures per second in slow motion. "Start light
-check" under "About" (iPhone and iPad) shows eleven steps of brightness and then eight fixed frequencies, 35 s in all. Film it
+What light really comes out can be measured with a second phone that films 240 pictures per second in slow motion.
+"Start light check" under "About" (iPhone and iPad) first shows the steady dot, so that the exposure of the camera can
+be locked on it. The first tap starts eleven steps of brightness and then eight fixed frequencies, 35 s in all. Film it
 in a dark room from a tripod, with locked and short exposure, and read the original file:
 
     python3 check/light.py film.mov
 
-The script compares the frequency, the strength, and the mirror image at 120 Hz minus the frequency with the wanted values. So
-far it has only been checked with invented films. A camera cannot see whether the display switches its light much faster than
-that, as many OLED displays do; this needs a light sensor.
+The script compares the frequency, the strength, and the mirror image at 120 Hz minus the frequency with the wanted
+values. So far it has only been checked with invented films; there, the strength is right to about 4 %. A camera cannot
+see whether the display switches its light much faster than that, as many OLED displays do; this needs a light sensor.
 
 ## Results as a file
 

@@ -120,11 +120,11 @@ final class FlickerUIView: UIView, CAMetalDisplayLinkDelegate {
     func metalDisplayLink(_ link: CAMetalDisplayLink, needsUpdate update: CAMetalDisplayLink.Update) {
         guard let queue, let pipeline, let buffer = queue.makeCommandBuffer() else { return }
         let time = update.targetPresentationTimestamp
-        // The sequence for the camera starts when the display has shown that it runs at 120 Hz. It is dark before.
+        // Before the sequence for the camera the dot is steady and bright, so that the exposure can be locked on it.
         if let checkStart, time >= checkStart + LightCheck.length {
             return end(.failed(String(localized: "Light check finished. Pictures missed by the display: \(checkMisses).")))
         }
-        let level = session?.level(at: time) ?? checkStart.flatMap { LightCheck.level(time: time - $0) } ?? 0
+        let level = session?.level(at: time) ?? checkStart.map { LightCheck.level(time: time - $0) ?? 0 } ?? 1
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = update.drawable.texture
         pass.colorAttachments[0].loadAction = .clear
@@ -160,7 +160,6 @@ final class FlickerUIView: UIView, CAMetalDisplayLinkDelegate {
             guard firstIntervals.count == 240 else { return }
             paceIsChecked = true
             let median = firstIntervals.suffix(120).sorted()[60]
-            if isLightCheck { checkStart = time + 1 }
             if median > 1.1 / Stimulus.frameRate, robot == nil {
                 end(.failed(String(localized: "This display runs at \(Int((1 / median).rounded())) Hz instead of 120 Hz. Turn off Low Power Mode, and turn off Limit Frame Rate under Accessibility > Motion.")))
             }
@@ -172,7 +171,10 @@ final class FlickerUIView: UIView, CAMetalDisplayLinkDelegate {
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = touches.first else { return }
-        if isLightCheck { end(.failed(String(localized: "Light check stopped."))) }
+        if isLightCheck {
+            // The first tap starts the sequence after one dark second, the second tap stops it.
+            if checkStart != nil { end(.failed(String(localized: "Light check stopped."))) } else if paceIsChecked { checkStart = touch.timestamp + 1 }
+        }
         session?.tap(at: touch.timestamp)
     }
 }

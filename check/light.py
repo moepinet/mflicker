@@ -48,7 +48,11 @@ def main():
     if rate < 200:
         raise SystemExit('Too few pictures per second. Film with 240 and use the original file, or give --fps.')
     half = (y.min() + y.max()) / 2
-    start = next(t[i] for i in range(len(y) - 60) if (y[i:i + 60] > half).all())      # the first step is full brightness
+    # The dot is steady before the sequence. The sequence is the first light after one dark second.
+    dark = int(.7 * rate)
+    start = next((t[i] for i in range(dark, len(y)) if y[i] > half and (y[i - dark:i - 2] < half).all()), None)
+    if start is None:
+        raise SystemExit('No start found. The film must show the dark second before the sequence.')
     t = t - start
 
     def part(a, b):

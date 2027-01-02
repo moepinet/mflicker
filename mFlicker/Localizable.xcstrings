@@ -1081,12 +1081,12 @@
         }
       }
     },
-    "For developers: the dot shows steps of brightness and then flickers at %lld fixed frequencies, for about %lld seconds. Film it with the slow motion of another phone, in a dark room and with locked exposure. Tap to stop. This is not a test." : {
+    "For developers: the dot shows steps of brightness and then flickers at %lld fixed frequencies, for about %lld seconds. Film it with the slow motion of another phone, in a dark room and with locked exposure. The first tap starts, the second one stops. This is not a test." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Für Entwickler: Der Punkt zeigt erst Helligkeitsstufen und flimmert dann mit %lld festen Frequenzen, zusammen etwa %lld Sekunden. Filme ihn mit der Zeitlupe eines anderen Handys, in einem dunklen Raum und mit fester Belichtung. Tippen bricht ab. Das ist kein Test."
+            "value" : "Für Entwickler: Der Punkt zeigt erst Helligkeitsstufen und flimmert dann mit %lld festen Frequenzen, zusammen etwa %lld Sekunden. Filme ihn mit der Zeitlupe eines anderen Handys, in einem dunklen Raum und mit fester Belichtung. Das erste Tippen startet, das zweite bricht ab. Das ist kein Test."
           }
         }
       }

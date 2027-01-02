@@ -44,7 +44,7 @@ struct AboutView: View {
                     Text("Swipe a test to the left to delete it. If you delete the app, all results are deleted as well.")
                 }
                 Section("Light of the display") {
-                    Text("For developers: the dot shows steps of brightness and then flickers at \(LightCheck.frequencies.count) fixed frequencies, for about \(Int(LightCheck.length.rounded())) seconds. Film it with the slow motion of another phone, in a dark room and with locked exposure. Tap to stop. This is not a test.")
+                    Text("For developers: the dot shows steps of brightness and then flickers at \(LightCheck.frequencies.count) fixed frequencies, for about \(Int(LightCheck.length.rounded())) seconds. Film it with the slow motion of another phone, in a dark room and with locked exposure. The first tap starts, the second one stops. This is not a test.")
                     Button("Start light check") { checksLight = true }
                     if let lightCheckEnd { Text(lightCheckEnd).font(.footnote).foregroundStyle(.secondary) }
                 }
