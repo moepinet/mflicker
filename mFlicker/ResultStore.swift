@@ -42,8 +42,8 @@ final class ResultStore: ObservableObject {
         restart = now
     }
 
-    /// Days with a reliable test so far, for the hint that there are not enough yet.
-    var daysKnown: Int { Assessment.daysKnown(results, restart: restart) }
+    /// The usual value as it stands now and the days behind it, for the hint on the home page.
+    var soFar: (days: Int, usual: Double?) { Assessment.soFar(results, restart: restart) }
 
     private func compare() { assessments = Assessment.all(results, restart: restart) }
 

@@ -36,13 +36,15 @@
     <string name="guide_limit">mFlicker ist kein Medizinprodukt. Wenn es dir schlecht geht, hol dir ärztliche Hilfe, egal was die App anzeigt.</string>
     <string name="guide_read">Ich habe das gelesen</string>
     <string name="done">Fertig</string>
-    <string name="none_title">Noch nicht genug Tage mit Messungen</string>
-    <string name="none_text">Tag %1$d von %2$d. Die App lernt zuerst, was bei dir üblich ist. Mach diese Tests am besten an Tagen, an denen es dir gut geht.</string>
+    <string name="none_title">Noch kein Vergleich</string>
+    <string name="none_text">Die App vergleicht einen Test mit den Tagen davor. Das beginnt am nächsten Tag, an dem du misst. Mach die ersten Tests am besten an Tagen, an denen es dir gut geht.</string>
     <string name="unreliable_title">Nicht verlässlich</string>
     <string name="unreliable_text">Die Antworten passen nicht zusammen. Wiederhole den Test einmal in einem ruhigen Moment.</string>
     <string name="below">%1$s Hz unter deinem üblichen Wert</string>
     <string name="above">%1$s Hz über deinem üblichen Wert</string>
     <string name="usual">Dein üblicher Wert ist %1$s Hz.</string>
+    <string name="usual_so_far">Dein üblicher Wert ist bisher %1$s Hz.</string>
+    <string name="usual_first">Dein üblicher Wert ist bisher %1$s Hz, aus %2$d von %3$d Tagen. Eine Farbe gibt es noch nicht, weil diese Schätzung noch nicht zuverlässig genug ist.</string>
     <string name="rough">Ein grober Vergleich mit deinen eigenen früheren Tests, keine Diagnose.</string>
     <string name="value">Wert</string>
     <string name="reaction">Reaktionszeit</string>
@@ -63,13 +65,13 @@
     <string name="about_useful">So bekommst du brauchbare Werte</string>
     <string name="about_same">Nimm immer dasselbe Handy, dasselbe Raumlicht und etwa 40 cm Abstand. Schalte Nachtlicht, adaptive Farben und adaptive Helligkeit aus.</string>
     <string name="about_compare">Vergleiche nur deine eigenen Werte vom selben Handy. Mit Werten anderer Menschen, von anderen Handys oder von Geräten in einer Klinik sind sie nicht vergleichbar.</string>
-    <string name="about_usual">Die App nimmt von jedem Tag den mittleren Wert. Nach %1$d Tagen mit verlässlichen Tests vergleicht sie jeden neuen Wert mit deinem üblichen. Das ist der Wert, den ein Viertel dieser Tage übertrifft. Es zählen nur die letzten %2$d Tage. Liegt ein Tag 3 Hz oder mehr unter deinem üblichen Wert, zählt er nicht mit. So können schlechte Tage den üblichen Wert nicht senken.</string>
+    <string name="about_usual">Die App nimmt von jedem Tag den mittleren Wert. Sie vergleicht jeden neuen Wert mit deinem üblichen. Das ist der Wert, den ein Viertel der früheren Tage übertrifft. Nach %1$d Tagen mit verlässlichen Tests ist diese Schätzung gut genug für Farben. Es zählen nur die letzten %2$d Tage. Sind genug Tage da, zählen Tage nicht mehr mit, die 3 Hz oder mehr unter deinem üblichen Wert liegen. So können schlechte Tage den üblichen Wert nicht senken.</string>
     <string name="colors">Farben</string>
     <string name="color_green">weniger als 2 Hz unter deinem üblichen Wert</string>
     <string name="color_yellow">2 bis 3 Hz darunter</string>
     <string name="color_orange">3 bis 4 Hz darunter</string>
     <string name="color_red">4 Hz oder mehr darunter</string>
-    <string name="color_none">noch kein Vergleich oder nicht verlässlich</string>
+    <string name="color_none">noch nicht genug Tage oder nicht verlässlich</string>
     <string name="color_note">Diese Grenzen sind begründete Schätzungen und stammen nicht aus einer Studie.</string>
     <string name="warning">Warnung</string>
     <string name="about_device">mFlicker ist kein Medizinprodukt. Die App stellt keine Diagnose und ersetzt keinen Arzt.</string>
@@ -108,5 +110,8 @@
     <string name="restart_ask">Üblichen Wert neu lernen?</string>
     <string name="restart_yes">Neu lernen</string>
     <string name="restart_why">Das ist zum Beispiel nach einem Handywechsel sinnvoll. Für den Vergleich zählen dann nur noch Tests ab jetzt. Deine bisherigen Ergebnisse bleiben, wie sie sind. Das lässt sich nicht rückgängig machen.</string>
-    <string name="days_missing">Noch nicht genug Tage mit Messungen: %1$d von %2$d. Danach vergleicht die App deine Tests und zeigt Farben.</string>
+    <plurals name="days_missing">
+        <item quantity="one">Für eine zuverlässige Schätzung fehlt noch %1$d Tag mit Messungen.</item>
+        <item quantity="other">Für eine zuverlässige Schätzung fehlen noch %1$d Tage mit Messungen.</item>
+    </plurals>
 </resources>

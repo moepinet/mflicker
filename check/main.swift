@@ -86,9 +86,12 @@ func line(_ restart: Date?) -> String {
     return example.map { all[$0.id]!.difference.map { String(format: "%.3f", $0) } ?? "-" }.joined(separator: " ")
 }
 let plain = line(nil), restarted = line(at(8, 12, 0).date)
-precondition(plain == "- - - - - - - - - -4.500 -3.500 -1.500 -0.375 -0.375 -", plain)
-precondition(restarted == "- - - - - - - - - -4.500 -3.500 -1.500 -0.375 - -", restarted)
-precondition(Assessment.daysKnown(Array(example.prefix(9)), now: at(5, 20, 0).date) == 5 && Assessment.daysKnown(example, restart: at(8, 12, 0).date, now: at(9, 8, 0).date) == 2)
+precondition(plain == "- - - -0.500 -1.500 0.750 - -2.250 -0.625 -4.500 -3.500 -1.500 -0.375 -0.375 0.000", plain)
+precondition(restarted == "- - - -0.500 -1.500 0.750 - -2.250 -0.625 -4.500 -3.500 -1.500 -0.375 - 0.000", restarted)
+precondition(Assessment.soFar(Array(example.prefix(3)), now: at(1, 20, 0).date) == (1, 42.5) && Assessment.soFar(Array(example.prefix(9)), now: at(5, 20, 0).date) == (5, 42.5))
+precondition(Assessment.soFar(Array(example.prefix(14)), restart: at(8, 12, 0).date, now: at(9, 8, 0).date) == (1, 42) && Assessment.soFar([]) == (0, nil))
+let colors = Assessment.all(example)   // colors only for days 6 to 8, with at least 5 days before them
+precondition(example.enumerated().allSatisfy { (colors[$1.id]!.level != .none) == (9...13).contains($0) })
 print("\nFixed example: as expected")
 
 print("\nA bad phase: 20 days at 40 Hz, then 30 days at 36 Hz with one test each (1000 each)")

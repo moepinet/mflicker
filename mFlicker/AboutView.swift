@@ -16,7 +16,7 @@ struct AboutView: View {
                 Section("How to get useful values") {
                     Text("Always use the same phone, the same room light, and about 40 cm of distance. Turn off Night Shift, True Tone, and Auto-Brightness.")
                     Text("Compare only your own values from the same phone. The numbers are not comparable with those of other people or of devices in a clinic.")
-                    Text("The app takes the middle value of each day. After \(Assessment.daysNeeded) days with reliable tests, it compares each new value with your usual one: the value that a quarter of these days exceed. Only the last \(Assessment.daysKept) days count. Days that are 3 Hz or more below your usual value do not count, so that bad days cannot lower it.")
+                    Text("The app takes the middle value of each day. It compares each new value with your usual one: the value that a quarter of the earlier days exceed. After \(Assessment.daysNeeded) days with reliable tests, this estimate is good enough for colors. Only the last \(Assessment.daysKept) days count. With enough days, those that are 3 Hz or more below your usual value do not count, so that bad days cannot lower it.")
                     if !store.results.isEmpty {
                         Button("Learn my usual value anew …") { asksRestart = true }
                     }
@@ -29,7 +29,7 @@ struct AboutView: View {
                     color(.yellow, "2 to 3 Hz below")
                     color(.orange, "3 to 4 Hz below")
                     color(.red, "4 Hz or more below")
-                    color(.none, "no comparison yet, or not reliable")
+                    color(.none, "not enough days yet, or not reliable")
                 } header: { Text("Colors") } footer: { Text("These limits are reasoned guesses, not taken from a study.") }
                 Section("Warning") {
                     Label("Flickering light can trigger seizures in people who are sensitive to it. Do not use the app if this could apply to you, and stop if anything feels odd.", systemImage: "exclamationmark.triangle")

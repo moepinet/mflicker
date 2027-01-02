@@ -44,9 +44,13 @@ fun main(args: Array<String>) {
     val example = listOf(at(1, 8, 41.0), at(1, 12, 43.0), at(1, 18, 42.5), at(2, 8, 42.0), at(2, 18, 41.0), at(3, 8, 43.0), at(3, 9, 30.0, 5), at(4, 8, 40.5), at(5, 8, 42.0),
         at(6, 8, 38.0), at(6, 18, 39.0), at(7, 8, 41.0), at(8, 8, 42.0), at(8, 18, 42.0), at(95, 8, 42.0))
     fun line(restart: LocalDateTime?) = Assessment.all(example, restart).let { all -> example.joinToString(" ") { r -> all.getValue(r.date).difference?.let { "%.3f".format(Locale.ROOT, it) } ?: "-" } }
-    check(line(null) == "- - - - - - - - - -4.500 -3.500 -1.500 -0.375 -0.375 -") { line(null) }
-    check(line(at(8, 12, 0.0).date) == "- - - - - - - - - -4.500 -3.500 -1.500 -0.375 - -") { line(at(8, 12, 0.0).date) }
-    check(Assessment.daysKnown(example.take(9), null, at(5, 20, 0.0).date.toLocalDate()) == 5 && Assessment.daysKnown(example, at(8, 12, 0.0).date, at(9, 8, 0.0).date.toLocalDate()) == 2)
+    check(line(null) == "- - - -0.500 -1.500 0.750 - -2.250 -0.625 -4.500 -3.500 -1.500 -0.375 -0.375 0.000") { line(null) }
+    check(line(at(8, 12, 0.0).date) == "- - - -0.500 -1.500 0.750 - -2.250 -0.625 -4.500 -3.500 -1.500 -0.375 - 0.000") { line(at(8, 12, 0.0).date) }
+    fun soFar(tests: List<TestResult>, day: Int, restart: LocalDateTime? = null) = Assessment.soFar(tests, restart, at(day, 8, 0.0).date.toLocalDate())
+    check(soFar(example.take(3), 1) == 1 to 42.5 && soFar(example.take(9), 5) == 5 to 42.5)
+    check(soFar(example.take(14), 9, at(8, 12, 0.0).date) == 1 to 42.0 && soFar(emptyList(), 1) == 0 to null)
+    val colors = Assessment.all(example)   // colors only for days 6 to 8, with at least 5 days before them
+    check(example.withIndex().all { (i, r) -> (colors.getValue(r.date).level != Assessment.Level.NONE) == (i in 9..13) })
     println("\nFixed example: as expected")
     // Whole tests on a clock of 120 pictures per second, with a robot as observer and one missed picture.
     val ends = List(300) {

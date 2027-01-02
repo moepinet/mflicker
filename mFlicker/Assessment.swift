@@ -6,7 +6,7 @@ struct Assessment: Equatable {
     /// The colors only say how far the value is below the usual one.
     enum Level { case none, green, yellow, orange, red }
 
-    /// Days with a reliable test before there is a comparison, and how many days back they may be.
+    /// Days with a reliable test before the usual value is good enough for colors, and how many days back they may be.
     static let daysNeeded = 5, daysKept = 90
     /// Differences in Hz to the person's usual value, from which the next color starts.
     static let yellowFrom = 2.0, orangeFrom = 3.0, redFrom = 4.0
@@ -17,14 +17,14 @@ struct Assessment: Equatable {
     let title: String
     let text: String
 
-    /// `usual` is nil as long as fewer than `daysNeeded` days are known.
+    /// `usual` is nil if no earlier day is known. With fewer than `daysNeeded` days there is a difference, but no color.
     init(of result: TestResult, knownDays: Int, usual: Double?) {
         guard result.isReliable, let usual else {
             level = .none
             difference = nil
             if result.isReliable {
-                title = String(localized: "Not enough days with tests yet")
-                text = String(localized: "Day \(knownDays + 1) of \(Self.daysNeeded). The app first learns what is usual for you. Best do these tests on days when you feel well.")
+                title = String(localized: "No comparison yet")
+                text = String(localized: "The app compares a test with the days before it. It starts with the next day on which you do a test. Best do the first tests on days when you feel well.")
             } else {
                 title = String(localized: "Not reliable")
                 text = String(localized: "The answers do not fit together. Repeat the test once in a quiet moment.")
@@ -32,41 +32,51 @@ struct Assessment: Equatable {
             return
         }
         let d = result.threshold - usual
-        level = d <= -Self.redFrom ? .red : d <= -Self.orangeFrom ? .orange : d <= -Self.yellowFrom ? .yellow : .green
+        let isEnough = knownDays >= Self.daysNeeded
+        level = !isEnough ? .none : d <= -Self.redFrom ? .red : d <= -Self.orangeFrom ? .orange : d <= -Self.yellowFrom ? .yellow : .green
         difference = d
         title = d < 0 ? String(localized: "\(abs(d).oneDecimal) Hz below your usual value") : String(localized: "\(d.oneDecimal) Hz above your usual value")
-        text = String(localized: "Your usual value is \(usual.oneDecimal) Hz.")
+        text = isEnough ? String(localized: "Your usual value is \(usual.oneDecimal) Hz.")
+            : String(localized: "Your usual value so far is \(usual.oneDecimal) Hz, from \(knownDays) of \(Self.daysNeeded) days. There is no color yet, because this estimate is not reliable enough.")
     }
 
     /// Compares every result with the days before it. The usual value is the one that a quarter of these days exceed.
     ///
     /// Each day counts once, with its middle value, however many tests it has. A day far below the usual value does not count:
     /// otherwise a long bad phase would lower the usual value and hide itself.
+    /// This starts only with `daysNeeded` days, so that one high value at the beginning cannot keep all others out.
     /// After a `restart` only later tests count. Earlier results keep the comparison they had.
     static func all(_ results: [TestResult], restart: Date? = nil, calendar: Calendar = .current) -> [TestResult.ID: Assessment] {
-        var all: [TestResult.ID: Assessment] = [:]
-        for part in Dictionary(grouping: results, by: { test in restart.map { test.date >= $0 } ?? true }).values {
-            var known: [(day: Date, value: Double)] = []
-            for (day, tests) in Dictionary(grouping: part, by: { calendar.startOfDay(for: $0.date) }).sorted(by: { $0.key < $1.key }) {
-                let oldest = calendar.date(byAdding: .day, value: -daysKept, to: day) ?? day
-                known.removeAll { $0.day < oldest }
-                let usual = known.count < daysNeeded ? nil : quantile(0.75, of: known.map(\.value))
-                for test in tests { all[test.id] = Assessment(of: test, knownDays: known.count, usual: usual) }
-                let reliable = tests.filter(\.isReliable).map(\.threshold)
-                if reliable.isEmpty { continue }
-                let value = quantile(0.5, of: reliable)
-                if let usual, value <= usual - orangeFrom { continue }
-                known.append((day, value))
-            }
-        }
-        return all
+        let parts = Dictionary(grouping: results) { test in restart.map { test.date >= $0 } ?? true }
+        return parts.values.reduce(into: [:]) { $0.merge(compare($1, calendar).all) { first, _ in first } }
     }
 
-    /// Days that count for a comparison from tomorrow on. Below `daysNeeded` the app is still learning.
-    static func daysKnown(_ results: [TestResult], restart: Date? = nil, now: Date = Date(), calendar: Calendar = .current) -> Int {
+    /// The usual value as it stands now, today included, and the number of days behind it. Below `daysNeeded` it is a first estimate.
+    static func soFar(_ results: [TestResult], restart: Date? = nil, now: Date = Date(), calendar: Calendar = .current) -> (days: Int, usual: Double?) {
         let oldest = calendar.date(byAdding: .day, value: -daysKept, to: calendar.startOfDay(for: now)) ?? now
-        return Set(results.filter { $0.isReliable && $0.date >= max(oldest, restart ?? oldest) }.map { calendar.startOfDay(for: $0.date) }).count
+        let known = compare(results.filter { test in restart.map { test.date >= $0 } ?? true }, calendar).known.filter { $0.day >= oldest }
+        return (known.count, usualValue(known))
     }
+
+    private typealias Day = (day: Date, value: Double)
+
+    private static func compare(_ results: [TestResult], _ calendar: Calendar) -> (all: [TestResult.ID: Assessment], known: [Day]) {
+        var all: [TestResult.ID: Assessment] = [:], known: [Day] = []
+        for (day, tests) in Dictionary(grouping: results, by: { calendar.startOfDay(for: $0.date) }).sorted(by: { $0.key < $1.key }) {
+            let oldest = calendar.date(byAdding: .day, value: -daysKept, to: day) ?? day
+            known.removeAll { $0.day < oldest }
+            let usual = usualValue(known)
+            for test in tests { all[test.id] = Assessment(of: test, knownDays: known.count, usual: usual) }
+            let reliable = tests.filter(\.isReliable).map(\.threshold)
+            if reliable.isEmpty { continue }
+            let value = quantile(0.5, of: reliable)
+            if known.count >= daysNeeded, let usual, value <= usual - orangeFrom { continue }
+            known.append((day, value))
+        }
+        return (all, known)
+    }
+
+    private static func usualValue(_ known: [Day]) -> Double? { known.isEmpty ? nil : quantile(0.75, of: known.map(\.value)) }
 
     /// The value that the share `q` of the values stays below, 0.5 for the middle one.
     private static func quantile(_ q: Double, of values: [Double]) -> Double {

@@ -36,11 +36,7 @@ struct HomeView: View {
                 if let message {
                     Section { Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange) }
                 }
-                if !store.results.isEmpty, store.daysKnown < Assessment.daysNeeded {
-                    Section {
-                        Label("Not enough days with tests yet: \(store.daysKnown) of \(Assessment.daysNeeded). After that, the app compares your tests and shows colors.", systemImage: "calendar")
-                    }
-                }
+                if let firstEstimate { Section { Label(firstEstimate, systemImage: "calendar") } }
                 if store.results.count >= 2 {
                     Section("Course") { chart.frame(height: 170).padding(.vertical, 6) }
                 }
@@ -86,6 +82,14 @@ struct HomeView: View {
             }
         }
         .onAppear { if UserDefaults.standard.bool(forKey: "autostart") { isTesting = true } else if !guideWasRead { showsGuide = true } }
+    }
+
+    /// The usual value from the first day on, with the days that are missing for a reliable one. Nil once there are enough.
+    private var firstEstimate: String? {
+        let (days, usual) = store.soFar
+        guard !store.results.isEmpty, days < Assessment.daysNeeded else { return nil }
+        let missing = String(localized: "For a reliable estimate, \(Assessment.daysNeeded - days) more days with tests are missing.")
+        return usual.map { String(localized: "Your usual value so far is \($0.oneDecimal) Hz.") + " " + missing } ?? missing
     }
 
     private var chart: some View {

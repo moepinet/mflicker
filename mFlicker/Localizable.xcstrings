@@ -281,16 +281,6 @@
         }
       }
     },
-    "Day %lld of %lld. The app first learns what is usual for you. Best do these tests on days when you feel well." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tag %lld von %lld. Die App lernt zuerst, was bei dir üblich ist. Mach diese Tests am besten an Tagen, an denen es dir gut geht."
-          }
-        }
-      }
-    },
     "Delete" : {
       "localizations" : {
         "de" : {
@@ -521,12 +511,32 @@
         }
       }
     },
+    "No comparison yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch kein Vergleich"
+          }
+        }
+      }
+    },
     "No mail account is set up in the Mail app. You can use the share button on the first page instead." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "In der App Mail ist kein Konto eingerichtet. Du kannst stattdessen den Teilen-Knopf auf der ersten Seite nehmen."
+          }
+        }
+      }
+    },
+    "not enough days yet, or not reliable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "noch nicht genug Tage oder nicht verlässlich"
           }
         }
       }
@@ -547,26 +557,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kein Wert: Flimmern wurde bei jeder Geschwindigkeit gesehen. Tippe nur, wenn du sicher bist, und versuch es noch einmal."
-          }
-        }
-      }
-    },
-    "Not enough days with tests yet" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch nicht genug Tage mit Messungen"
-          }
-        }
-      }
-    },
-    "Not enough days with tests yet: %lld of %lld. After that, the app compares your tests and shows colors." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch nicht genug Tage mit Messungen: %lld von %lld. Danach vergleicht die App deine Tests und zeigt Farben."
           }
         }
       }
@@ -761,12 +751,22 @@
         }
       }
     },
-    "The app takes the middle value of each day. After %lld days with reliable tests, it compares each new value with your usual one: the value that a quarter of these days exceed. Only the last %lld days count. Days that are 3 Hz or more below your usual value do not count, so that bad days cannot lower it." : {
+    "The app compares a test with the days before it. It starts with the next day on which you do a test. Best do the first tests on days when you feel well." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die App nimmt von jedem Tag den mittleren Wert. Nach %lld Tagen mit verlässlichen Tests vergleicht sie jeden neuen Wert mit deinem üblichen. Das ist der Wert, den ein Viertel dieser Tage übertrifft. Es zählen nur die letzten %lld Tage. Liegt ein Tag 3 Hz oder mehr unter deinem üblichen Wert, zählt er nicht mit. So können schlechte Tage den üblichen Wert nicht senken."
+            "value" : "Die App vergleicht einen Test mit den Tagen davor. Das beginnt am nächsten Tag, an dem du misst. Mach die ersten Tests am besten an Tagen, an denen es dir gut geht."
+          }
+        }
+      }
+    },
+    "The app takes the middle value of each day. It compares each new value with your usual one: the value that a quarter of the earlier days exceed. After %lld days with reliable tests, this estimate is good enough for colors. Only the last %lld days count. With enough days, those that are 3 Hz or more below your usual value do not count, so that bad days cannot lower it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die App nimmt von jedem Tag den mittleren Wert. Sie vergleicht jeden neuen Wert mit deinem üblichen. Das ist der Wert, den ein Viertel der früheren Tage übertrifft. Nach %lld Tagen mit verlässlichen Tests ist diese Schätzung gut genug für Farben. Es zählen nur die letzten %lld Tage. Sind genug Tage da, zählen Tage nicht mehr mit, die 3 Hz oder mehr unter deinem üblichen Wert liegen. So können schlechte Tage den üblichen Wert nicht senken."
           }
         }
       }
@@ -1031,6 +1031,46 @@
         }
       }
     },
+    "For a reliable estimate, %lld more days with tests are missing." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Für eine zuverlässige Schätzung fehlt noch %lld Tag mit Messungen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Für eine zuverlässige Schätzung fehlen noch %lld Tage mit Messungen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "For a reliable estimate, %lld more day with tests is missing."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "For a reliable estimate, %lld more days with tests are missing."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "less than 2 Hz below your usual value" : {
       "localizations" : {
         "de" : {
@@ -1097,16 +1137,6 @@
         }
       }
     },
-    "no comparison yet, or not reliable" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "noch kein Vergleich oder nicht verlässlich"
-          }
-        }
-      }
-    },
     "your mail address, because you are the sender" : {
       "localizations" : {
         "de" : {
@@ -1123,6 +1153,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "dein Test mit Datum, Uhrzeit, Wert und Antworten"
+          }
+        }
+      }
+    },
+    "Your usual value so far is %@ Hz." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein üblicher Wert ist bisher %@ Hz."
+          }
+        }
+      }
+    },
+    "Your usual value so far is %@ Hz, from %lld of %lld days. There is no color yet, because this estimate is not reliable enough." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein üblicher Wert ist bisher %@ Hz, aus %lld von %lld Tagen. Eine Farbe gibt es noch nicht, weil diese Schätzung noch nicht zuverlässig genug ist."
           }
         }
       }

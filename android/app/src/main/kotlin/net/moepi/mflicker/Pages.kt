@@ -35,6 +35,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -93,7 +94,11 @@ fun HomePage(store: ResultStore, failed: TestSession.Outcome.Failed?, onStart: (
         }
         Block { Text(text, color = Assessment.Level.ORANGE.color) }
     }
-    if (store.results.isNotEmpty() && store.daysKnown < Assessment.DAYS_NEEDED) Block { Text(stringResource(R.string.days_missing, store.daysKnown, Assessment.DAYS_NEEDED)) }
+    val (days, usual) = store.soFar
+    if (store.results.isNotEmpty() && days < Assessment.DAYS_NEEDED) Block {
+        val missing = (Assessment.DAYS_NEEDED - days).let { pluralStringResource(R.plurals.days_missing, it, it) }
+        Text(if (usual == null) missing else stringResource(R.string.usual_so_far, number("%.1f", usual)) + " " + missing)
+    }
     if (store.results.size >= 2) Block(stringResource(R.string.course)) { Course(store) }
     if (store.results.isNotEmpty()) {
         Block(stringResource(R.string.all_tests)) {
@@ -158,9 +163,12 @@ fun ResultPage(result: TestResult, assessment: Assessment, onShare: () -> Unit, 
     val difference = assessment.difference
     val (title, text) = when {
         !result.isReliable -> stringResource(R.string.unreliable_title) to stringResource(R.string.unreliable_text)
-        difference == null -> stringResource(R.string.none_title) to stringResource(R.string.none_text, assessment.knownDays + 1, Assessment.DAYS_NEEDED)
+        difference == null -> stringResource(R.string.none_title) to stringResource(R.string.none_text)
         else -> stringResource(if (difference < 0) R.string.below else R.string.above, number("%.1f", abs(difference))) to
-            stringResource(R.string.usual, number("%.1f", result.threshold - difference))
+            number("%.1f", result.threshold - difference).let {
+                if (assessment.knownDays >= Assessment.DAYS_NEEDED) stringResource(R.string.usual, it)
+                else stringResource(R.string.usual_first, it, assessment.knownDays, Assessment.DAYS_NEEDED)
+            }
     }
     Block {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {

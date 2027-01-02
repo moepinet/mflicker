@@ -36,13 +36,15 @@
     <string name="guide_limit">mFlicker is not a medical device. If you feel unwell, get medical help, whatever the app shows.</string>
     <string name="guide_read">I have read this</string>
     <string name="done">Done</string>
-    <string name="none_title">Not enough days with tests yet</string>
-    <string name="none_text">Day %1$d of %2$d. The app first learns what is usual for you. Best do these tests on days when you feel well.</string>
+    <string name="none_title">No comparison yet</string>
+    <string name="none_text">The app compares a test with the days before it. It starts with the next day on which you do a test. Best do the first tests on days when you feel well.</string>
     <string name="unreliable_title">Not reliable</string>
     <string name="unreliable_text">The answers do not fit together. Repeat the test once in a quiet moment.</string>
     <string name="below">%1$s Hz below your usual value</string>
     <string name="above">%1$s Hz above your usual value</string>
     <string name="usual">Your usual value is %1$s Hz.</string>
+    <string name="usual_so_far">Your usual value so far is %1$s Hz.</string>
+    <string name="usual_first">Your usual value so far is %1$s Hz, from %2$d of %3$d days. There is no color yet, because this estimate is not reliable enough.</string>
     <string name="rough">A rough comparison with your own earlier tests, not a diagnosis.</string>
     <string name="value">Value</string>
     <string name="reaction">Reaction time</string>
@@ -63,13 +65,13 @@
     <string name="about_useful">How to get useful values</string>
     <string name="about_same">Always use the same phone, the same room light, and about 40 cm of distance. Turn off Night Light, adaptive color, and adaptive brightness.</string>
     <string name="about_compare">Compare only your own values from the same phone. The numbers are not comparable with those of other people, of other phones, or of devices in a clinic.</string>
-    <string name="about_usual">The app takes the middle value of each day. After %1$d days with reliable tests, it compares each new value with your usual one: the value that a quarter of these days exceed. Only the last %2$d days count. Days that are 3 Hz or more below your usual value do not count, so that bad days cannot lower it.</string>
+    <string name="about_usual">The app takes the middle value of each day. It compares each new value with your usual one: the value that a quarter of the earlier days exceed. After %1$d days with reliable tests, this estimate is good enough for colors. Only the last %2$d days count. With enough days, those that are 3 Hz or more below your usual value do not count, so that bad days cannot lower it.</string>
     <string name="colors">Colors</string>
     <string name="color_green">less than 2 Hz below your usual value</string>
     <string name="color_yellow">2 to 3 Hz below</string>
     <string name="color_orange">3 to 4 Hz below</string>
     <string name="color_red">4 Hz or more below</string>
-    <string name="color_none">no comparison yet, or not reliable</string>
+    <string name="color_none">not enough days yet, or not reliable</string>
     <string name="color_note">These limits are reasoned guesses, not taken from a study.</string>
     <string name="warning">Warning</string>
     <string name="about_device">mFlicker is not a medical device. It does not diagnose anything, and it does not replace a doctor.</string>
@@ -108,5 +110,8 @@
     <string name="restart_ask">Learn your usual value anew?</string>
     <string name="restart_yes">Learn anew</string>
     <string name="restart_why">This makes sense after a change of phone, for example. Only tests from now on count for the comparison. Your earlier results stay as they are. This cannot be undone.</string>
-    <string name="days_missing">Not enough days with tests yet: %1$d of %2$d. After that, the app compares your tests and shows colors.</string>
+    <plurals name="days_missing">
+        <item quantity="one">For a reliable estimate, %1$d more day with tests is missing.</item>
+        <item quantity="other">For a reliable estimate, %1$d more days with tests are missing.</item>
+    </plurals>
 </resources>

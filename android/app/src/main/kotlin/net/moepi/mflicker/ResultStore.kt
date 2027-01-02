@@ -32,8 +32,8 @@ class ResultStore(private val context: Context) {
     /** Compares this result with the person's usual value on that day. */
     fun assessment(result: TestResult) = assessments[result.date] ?: Assessment(result, 0, null)
 
-    /** Days with a reliable test so far, for the hint that there are not enough yet. */
-    val daysKnown get() = Assessment.daysKnown(results, restart)
+    /** The days with a reliable test so far and the usual value from them, for the hint on the home page. */
+    val soFar get() = Assessment.soFar(results, restart)
 
     /** Only tests from now on count for the comparison. All results stay. */
     fun restartComparison() {
