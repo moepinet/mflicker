@@ -6,6 +6,7 @@ values over many days.
 
 <p>
 <img src="docs/home.png" width="270" alt="First page with the usual value, the course of all tests, and the list">
+<img src="docs/test.png" width="270" alt="The test: a steady red dot on a black screen, which starts to flicker at a random moment">
 <img src="docs/result.png" width="270" alt="Result of one test: value in Hz, uncertainty, and every single flicker">
 </p>
 
